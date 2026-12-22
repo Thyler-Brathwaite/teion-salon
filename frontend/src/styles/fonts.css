@@ -1,0 +1,44 @@
+/* F7.0 (F70-G): a size-matched stand-in for Archivo, built on the device's Arial, so text keeps Archivo's line
+   lengths until the web font arrives and the hero heading doesn't reflow when it swaps in (the CLS in 01 §3.31).
+   Measured 2026-11-07 in Chromium on Windows, at 100 px, against archivo-latin-wdth-normal.woff2:
+   - condensed headings (wdth 62, weight 900, the hero name "TEION'S SALON") are 71.6 % of Arial Bold's width;
+   - running text (weight 400, the hero lead) is 98.4 % of Arial's; weight 700 is 97.9 % of Arial Bold's;
+   - Archivo's ascent is 0.88 and its descent 0.21 of the font size.
+   size-adjust also scales the metric overrides, so each override is Archivo's metric divided by size-adjust.
+   Devices without Arial (most Android phones) skip these faces and fall back as before. */
+
+/* Condensed headings (.cond asks for font-stretch 62 %) */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 62%;
+  font-weight: 100 900;
+  size-adjust: 71.6%;
+  ascent-override: 122.9%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+
+/* Running text, regular */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-stretch: 100%;
+  font-weight: 100 599;
+  size-adjust: 98.4%;
+  ascent-override: 89.4%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
+
+/* Running text, bold (buttons, labels) */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 100%;
+  font-weight: 600 900;
+  size-adjust: 97.9%;
+  ascent-override: 89.9%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}

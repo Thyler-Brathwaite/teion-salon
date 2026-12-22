@@ -1,0 +1,72 @@
+.about {
+  padding: clamp(72px, 9vw, 128px) var(--page-margin);
+  font-family: var(--font-brand);
+}
+
+.about-grid {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.about-word {
+  margin: 0;
+  font-size: var(--d2);
+}
+
+.about-end {
+  text-align: right;
+  margin-top: 22px;
+}
+
+.about-mask,
+.about-mask > span {
+  display: inline-block;
+}
+
+/* Direction B (OD-32): the paragraphs fill from faint to full ink as they pass up the screen, each word on its
+   own timeline (words on one line share it, so the fill runs line by line), full ink once a word is at the
+   middle of the screen; the closing "Style." rises from behind its mask with the scroll. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ink-word {
+      display: inline-block;
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 50%;
+    }
+
+    .about-end {
+      view-timeline: --about-style;
+    }
+
+    .about-mask > span {
+      animation: mask-rise linear both;
+      animation-timeline: --about-style;
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+.about-lead {
+  margin: 20px 0 0;
+  max-width: 58ch;
+  color: var(--ink);
+  font: 400 var(--t-lead) / 1.5 var(--font-brand);
+}
+
+.about-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(48px, 6vw, 72px);
+  }
+}

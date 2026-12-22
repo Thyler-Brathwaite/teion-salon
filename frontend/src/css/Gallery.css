@@ -1,0 +1,170 @@
+.gallery {
+  background: var(--black);
+  color: var(--ink);
+  padding: var(--section-gap) var(--page-margin);
+  font-family: var(--font-brand);
+}
+
+.gallery-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.gallery-title {
+  margin: 0;
+  text-align: center;
+  font-size: var(--d2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* C8 (01 §3.26): the featured photo above the wall, wide and square-cornered like the wall's frame */
+.gallery-feature {
+  --window-y: 8%;
+  --window-x: 10%;
+  margin: var(--space-7) 0 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.gallery-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .gallery-feature {
+    --window-y: 12%;
+    --window-x: 18%;
+  }
+  .gallery-feature img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* As the section scrolls in, the photo opens from a window to its full frame and settles from 1.08, locked
+   to the scroll (linear). Without scroll timelines, or with reduced motion, it is simply the open photo. The
+   window's size is a custom property, so a breakpoint never switches the animation (FE-MOTION-11). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gallery-feature {
+      animation: window-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .gallery-feature img {
+      animation: window-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/* The wall then arrives once, column by column, 80 ms apart (C8); scale and opacity only, so it never fights
+   the columns' drift (which moves translate) */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gallery-wall[data-reveal='pending'] img {
+    opacity: 0;
+  }
+  .gallery-wall[data-reveal='seen'] img {
+    animation-name: wall-settle;
+    animation-duration: 700ms;
+    animation-timing-function: var(--ease-expo);
+    animation-delay: calc(var(--col, 0) * 80ms);
+    animation-fill-mode: backwards;
+  }
+}
+
+/* The staggered wall: CSS columns, each image keeps its own proportions. */
+.gallery-wall {
+  margin-top: var(--space-7);
+  columns: 2;
+  column-gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .gallery-wall { columns: 3; }
+}
+
+@media (min-width: 1024px) {
+  .gallery-wall { columns: 4; column-gap: 14px; }
+}
+
+.gallery-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 var(--space-3);
+  border-radius: 8px;
+  break-inside: avoid;
+  object-fit: cover;
+}
+
+.gallery-more {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+/* Direction B (OD-32), the sideways scene, on desktops with room for it: the scene holds the stage under the
+   header while the wall, now one row of photos at one height, slides left until its last photo is in view. The
+   scene is exactly as much longer as the wall is wider than the stage (--wall-overflow, useWallOverflow), so
+   one pixel of scrolling moves the wall one pixel. Elsewhere, and with reduced motion, the wall is the stacked
+   columns. */
+@media screen and (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gallery {
+      container-type: inline-size;
+    }
+
+    .gallery-scene {
+      margin-top: var(--space-7);
+      height: calc(100svh + var(--wall-overflow, 0px));
+      view-timeline: --gallery-scene;
+    }
+
+    /* as wide as the section's content box (inside the page margin), whatever .gallery-inner's width; the
+       row is cut at the margin on both sides, in line with the rest of the page */
+    .gallery-stage {
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100svh - var(--header-height));
+      margin-inline: calc(50% - 50cqi);
+      padding-inline: var(--page-margin);
+      box-sizing: border-box;
+      overflow: clip;
+      display: flex;
+      align-items: center;
+    }
+
+    .gallery-wall {
+      columns: auto;
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      margin-top: 0;
+      animation: wall-slide linear both;
+      animation-timeline: --gallery-scene;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* the arrival (C8) still plays here, so crossing 1024 px never changes its name and replays it (FE-MOTION-11) */
+    .gallery-wall img {
+      flex: none;
+      height: min(62svh, 560px);
+      width: auto;
+      margin: 0;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-wall img {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .gallery-wall img:hover {
+    transform: scale(0.97);
+  }
+}

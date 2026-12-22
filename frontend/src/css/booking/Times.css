@@ -1,0 +1,202 @@
+/* Times (09 §9.2, mockup #book3): white chips, the choice a gold tile with a 2 px black outline. */
+.time-step {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.time-day {
+  margin: 0;
+}
+
+.time-group {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.time-half {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.time-half-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.time-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-2);
+}
+
+.time-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out);
+}
+
+.time-chip:active:not([data-selected]):not([data-disabled]) {
+  transform: scale(0.96);
+  background-color: color-mix(in srgb, var(--ink) var(--mix-press), var(--white));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .time-chip:hover:not(:active):not([data-selected]):not([data-disabled]) {
+    background-color: color-mix(in srgb, var(--ink) var(--mix-hover), var(--white));
+  }
+}
+
+.time-chip[data-selected] {
+  background: var(--select);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.time-chip[data-focus-visible] {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.time-chip-skeleton {
+  background: var(--surface);
+  cursor: default;
+}
+
+.time-chip-taken {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.time-empty {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  margin-top: var(--space-3);
+}
+
+.link-button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* The phone's sticky bar rises when a time is chosen (F4-L) */
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header);
+  padding: var(--space-3) var(--page-margin) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action-bar {
+    animation: bar-rise var(--dur-base) var(--ease-out) both;
+  }
+}
+
+@keyframes bar-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.action-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* The summary takes the room left beside the button and may wrap; the button keeps its size and its one-line
+   label, so long text never pushes it off a phone (F7.0, FE-RSP-12) */
+.action-bar-summary {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.action-bar-sub {
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.action-bar-button {
+  flex: none;
+  padding: 0 var(--space-4);
+  white-space: nowrap;
+}
+
+.time-chip-taken {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.15;
+}
+
+.time-chip-note {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.time-notice {
+  margin-bottom: var(--space-3);
+}
+
+.time-notice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Step D, idea 12: during a choice's view transition the chosen time is the one element it follows, so the
+   gold tile glides from the old chip to the new one (TimeStep starts it for pointer choices only; never for
+   keys). Only then: in a page-to-page cross-fade the chip fades with the page (final review). */
+html:active-view-transition-type(choice) .time-chip[data-selected] {
+  view-transition-name: chosen-time;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(choice)::view-transition-old(root),
+  html:active-view-transition-type(choice)::view-transition-new(root) {
+    animation: none;
+  }
+
+  ::view-transition-group(chosen-time) {
+    animation-duration: 260ms;
+    animation-timing-function: var(--ease-out);
+  }
+}

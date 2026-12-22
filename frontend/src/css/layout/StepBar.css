@@ -1,0 +1,31 @@
+/* The black bar under the site header: Back, and the step count when there is one (F4-A, F5-A). */
+.step-bar {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0 var(--page-margin);
+}
+
+.step-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 40rem;
+  margin-inline: auto;
+  min-height: 48px;
+  font-size: 0.9375rem;
+}
+
+.step-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.step-count {
+  font-weight: 600;
+}
+

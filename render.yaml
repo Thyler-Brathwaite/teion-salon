@@ -1,0 +1,60 @@
+# How Render serves the website (Phase 7). Render reads this file from main: Dashboard → New → Blueprint.
+# Values marked "sync: false" are typed into Render once and never written here.
+# The staging API (teion-salon-api, in the salon's Render account) was made by hand and stays that way.
+# Checked by frontend/test/unit/renderYaml.test.js.
+
+services:
+  # The staging website: free, for trying the site out, hidden from search engines
+  - type: web
+    name: teion-salon-site-staging
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build && npm run check:bundle && npm run check:seo
+    staticPublishPath: dist
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_SITE_URL
+        value: https://teion-salon-site-staging.onrender.com
+      - key: VITE_API_URL
+        value: https://teion-salon-api.onrender.com/api/v1
+      - key: VITE_NOINDEX
+        value: "true"
+      - key: VITE_CLERK_PUBLISHABLE_KEY
+        sync: false
+    routes:
+      # Render finds consultation/index.html only for /consultation/, so the plain address needs its own rule,
+      # before the catch-all (Render tries them in order)
+      - type: rewrite
+        source: /consultation
+        destination: /consultation/index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      # The rest of the policy is in the page itself (frontend/src/security); this part only works as a header
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'none'"
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400

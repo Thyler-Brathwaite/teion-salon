@@ -1,0 +1,76 @@
+/* Design tokens: 09 §7. The only file where raw colours are allowed. */
+:root {
+  /* primitives */
+  --black: #0D0B0E; --bone: #E9EAE8; --bone-2: #DCDDDA; /* "bone" is now concrete grey (ground round 1, 2026-11-14) */ --white: #FFFFFF;
+  --gold: #F0BB0D; --gold-ink-soft: #51400E;
+  --stone: #B8AFA6; --stone-mid: #7E7682; --stone-dark: #5F5862; --line-dark: #7D7482;
+  --red-on-dark: #FF8A7A; --red: #B3261E; --green-on-dark: #86D19F; --green: #1E6B45;
+  --wall-bone: #E9EAE8; --wall-surface: #DCDDDA; --aubergine: #1B1320; --aubergine-muted: #5E5463;
+  --wall-purple: #5B2A86; --wall-purple-tint: #EDE5F3; --amber-ink: #7A4B00; --amber-tint: #FFF4D6;
+
+  /* polished gold (2026-11-28, 01 §3.48): the logo's light-catching gold. Letters: the full shine, large text only
+     (darkest stop 3.34:1 on black). Surfaces under black text: the gentler polish (every stop 9.25:1 or more). */
+  --gold-polish-text: linear-gradient(180deg, #FFE9A3 0%, #F7CF4A 28%, #C98F0A 52%, #F6C935 70%, #8A5B05 100%);
+  --gold-polish-fill: linear-gradient(135deg, #FFE27C 0%, #F0BB0D 38%, #E2A907 62%, #F7CF4A 100%);
+  --gold-polish-edge: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -2px 0 rgb(120 80 0 / 0.25); /* a gold button's top light and bottom shade */
+
+  /* polished purple (2026-11-30, 01 §3.49): admin data only (booked blocks, window fill bars, count pills).
+     Bone writing on the fill 5.12:1 at its lightest stop; the purple count on the pill 7.13:1 at its darkest. */
+  --data-polish-fill: linear-gradient(135deg, #7B4BA6 0%, #5B2A86 45%, #4A206F 70%, #6E3A9C 100%);
+  --data-polish-bar: linear-gradient(90deg, #7B4BA6, #5B2A86 50%, #3B1659);
+  --data-polish-tint: linear-gradient(135deg, #F4EEF8, #E3D6EE);
+  --data-polish-edge: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -2px 0 rgb(20 5 35 / 0.35); /* a booked block's top light and bottom shade */
+
+  /* type */
+  --font-brand: "Archivo Variable", "Archivo Fallback", "Archivo", "Arial Narrow", Arial, sans-serif;  /* customer site */
+  --font-admin: "Epilogue Variable", "Epilogue", "Segoe UI", system-ui, sans-serif; /* admin only */
+  /* landing type scale (round 3, §19): three display sizes and four text sizes, nothing else (the hero name's
+     size went when the logo became the name, 01 §3.57).
+     Values at 390 / 768 / 1440 px wide. */
+  --d-tag:  clamp(1.375rem, 0.9rem + 2vw, 2.6rem);          /* hero tagline    22 /  30 /  42 */
+  --d2:     clamp(2.5rem, 1.25rem + 5vw, 5.5rem);           /* section titles, About words, 01–04: 40 / 58 / 88 */
+  --d3:     clamp(1.625rem, 1.4rem + 0.6vw, 2rem);          /* card, step, day and contact titles: 26 / 27 / 31 */
+  --t-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);    /* lead text       19 /  21 /  22 */
+  --t-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);      /* running text    17 /  18 /  18 */
+  --t-ui: 1.0625rem;                                        /* buttons and nav 17 */
+  --t-small: 0.9375rem;                                     /* footer, notes   15 */
+
+  /* space, shape, targets, layers */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --page-margin: clamp(20px, 5vw, 64px); --section-gap: clamp(72px, 10vw, 160px);
+  --content-max: 1280px; --measure: 62ch;
+  --radius-control: 2px; --radius-sheet: 16px; --target-min: 44px;
+  --header-height: 64px; /* today's .navbar at 1440 px: 60 px logo + inline gap */
+  --scrim-hero: rgb(13 11 14 / 0.7); --scrim-owner: rgb(13 11 14 / 0.95); /* black at 70 % / 95 % over photos */
+  --z-header: 100; --z-sheet: 200; --z-dialog: 300; --z-toast: 400;
+  --shadow-float: 0 12px 32px rgb(13 11 14 / 0.35); /* only on what truly floats: the Account panel (B4) */
+  --shadow-lift: 0 6px 16px rgb(13 11 14 / 0.08); /* an appointment row under a pointer (step D) */
+
+  /* motion: Emil Kowalski's curves (§14) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1); /* reveals of 700 ms or more (C6) */
+  /* hover and press (2026-12-08, owner's picks E, I, M, Q): how much ink a light control takes under a mouse
+     and while pressed, and the light that crosses a gold button under a mouse */
+  --mix-hover: 8%; --mix-press: 16%;
+  --gold-shine: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+  --dur-press: 120ms; --dur-fast: 160ms; --dur-base: 220ms; --dur-sheet: 300ms;
+}
+
+/* Customer site (C): a section declares its field; each field sets its own roles */
+[data-field="black"] { --bg: var(--black); --bg-paint: var(--bg); --ink: var(--bone); --muted: var(--stone);
+  --action: var(--gold); --action-ink: var(--black); --line: var(--line-dark); --focus: var(--gold);
+  --danger: var(--red-on-dark); --ok: var(--green-on-dark); }
+[data-field="gold"]  { --bg: var(--gold); --bg-paint: var(--gold-polish-fill) var(--gold); --ink: var(--black); --muted: var(--gold-ink-soft);
+  --action: var(--black); --action-ink: var(--bone); --line: var(--black); --focus: var(--black); }
+[data-field="bone"]  { --bg: var(--bone); --bg-paint: var(--bg); --surface: var(--bone-2); --ink: var(--black); --muted: var(--stone-dark);
+  --action: var(--black); --action-ink: var(--bone); --select: var(--gold); --line: var(--stone-mid);
+  --focus: var(--black); --danger: var(--red); --ok: var(--green); }
+
+/* Admin (B): the wallpaper theme */
+[data-theme="wallpaper"] { --bg: var(--wall-bone); --surface: var(--wall-surface); --panel: var(--white);
+  --ink: var(--aubergine); --muted: var(--aubergine-muted); --data: var(--wall-purple); --data-ink: var(--wall-bone);
+  --data-tint: var(--wall-purple-tint); --primary: var(--aubergine); --primary-ink: var(--wall-bone);
+  --line: var(--stone-mid); --rule: #CDCEC9; --danger: var(--red); --ok: var(--green); --focus: var(--aubergine); }

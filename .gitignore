@@ -1,0 +1,46 @@
+# Secrets: real keys live only in local .env files and in Render's environment settings
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+coverage
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Large unused originals (not imported by the app; kept on disk, out of git history)
+frontend/src/assets/products-room.jpg
+frontend/src/assets/washing-hair.jpg
+frontend/src/assets/logo.png
+
+# Frontend tests
+!.env.e2e
+dist-e2e
+test-results
+playwright-report
+blob-report
+
+# Claude Code personal settings
+.claude/settings.local.json
+backend/.email-preview/
+
+# Private notes: planning, mockups, screenshots, plans, decisions, runbook and Claude's files live in a
+# separate private repository (cloned into docs/ on the developer's machine); never commit them here
+docs/
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.superpowers/

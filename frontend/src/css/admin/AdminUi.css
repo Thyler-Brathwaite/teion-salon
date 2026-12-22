@@ -1,0 +1,305 @@
+/* The admin's shared parts (Direction B): white panels on bone, aubergine ink, one filled primary per screen,
+   outlined buttons otherwise; purple only on data (09 §11.1, FE-ADM-25). App-screen type: 15–20 px, sentence case. */
+.adm-page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 1200px;
+}
+
+.adm-text {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.adm-muted {
+  color: var(--muted);
+}
+
+.adm-small {
+  font-size: 0.9375rem;
+}
+
+.adm-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.adm-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.adm-panel {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.adm-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.adm-panel-head h2,
+.adm-h2 {
+  margin: 0;
+  font: 700 1.125rem/1.3 var(--font-admin);
+}
+
+.adm-panel-body {
+  padding: var(--space-4);
+}
+
+.adm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Below 640 px every row puts its actions under its words (F7b: Problems, Clients, Standby, as Needs you in F7a) */
+@media (max-width: 639px) {
+  .adm-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.adm-row p {
+  margin: 0;
+}
+
+.adm-row:last-child {
+  border-bottom: 0;
+}
+
+.adm-row-name {
+  font-weight: 600;
+}
+
+.adm-row-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.adm-row-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 1rem/1 var(--font-admin);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out),
+    color var(--dur-press) var(--ease-out);
+}
+
+.adm-btn--primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.adm-btn--danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--white);
+}
+
+.adm-btn--text {
+  min-width: var(--target-min);
+  padding: 0 var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.adm-btn:disabled,
+.adm-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.adm-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Hover (owner's pick Q, 2026-12-08): every admin button changes under a mouse. Light buttons take the surface
+   (on the panel) or a tint of ink (text buttons, over whatever they sit on); primary and danger lift toward their
+   words. A chosen chip keeps its chosen look. */
+@media (hover: hover) and (pointer: fine) {
+  .adm-btn:hover:not(:disabled):not([data-pressed]) {
+    background: var(--surface);
+  }
+
+  .adm-btn--text:hover:not(:disabled):not([data-pressed]) {
+    background: color-mix(in srgb, var(--ink) var(--mix-hover), transparent);
+  }
+
+  .adm-btn--primary:hover:not(:disabled):not([data-pressed]) {
+    background: color-mix(in srgb, var(--primary) 85%, var(--primary-ink));
+  }
+
+  .adm-btn--danger:hover:not(:disabled):not([data-pressed]) {
+    background: color-mix(in srgb, var(--danger) 85%, var(--white));
+  }
+
+  .adm-chip:hover:not(:disabled):not([data-pressed]):not([aria-pressed='true']):not([aria-selected='true']) {
+    background: color-mix(in srgb, var(--ink) var(--mix-hover), var(--panel));
+  }
+}
+
+/* Press (pick M): set on pointer down only (AdminShell), so a press from the keyboard never moves or shades
+   (spec §6, FE-ADM-32). It shrinks and takes a stronger shade than hover. */
+.adm-btn[data-pressed],
+.adm-chip[data-pressed] {
+  transform: scale(0.96);
+  background: color-mix(in srgb, var(--ink) var(--mix-press), var(--surface));
+}
+
+.adm-btn--text[data-pressed] {
+  background: color-mix(in srgb, var(--ink) var(--mix-press), transparent);
+}
+
+.adm-btn--primary[data-pressed] {
+  background: color-mix(in srgb, var(--primary) 72%, var(--primary-ink));
+}
+
+.adm-btn--danger[data-pressed] {
+  background: color-mix(in srgb, var(--danger) 80%, var(--black)); /* darker, so white words stay above 4.5:1 */
+}
+
+.adm-pill {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.875rem/1 var(--font-admin);
+  white-space: nowrap;
+}
+
+.adm-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.9375rem;
+}
+
+.adm-field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.adm-label {
+  font-weight: 600;
+}
+
+.adm-input,
+.adm-select,
+.adm-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--font-admin);
+}
+
+.adm-input:focus-visible,
+.adm-select:focus-visible,
+.adm-textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.adm-textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+/* Text links in the admin read in ink, underlined; never the browser's blue */
+.admin-shell a:not([class]),
+.dialog--panel a:not([class]) {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* Busy, then done (owner's pick R, 2026-12-08): a button that is sending shows a turning ring over its words, and
+   one that stays on screen shows a ✓ for 1.2 s after it worked. The words turn see-through (their fill only), so
+   the button keeps its size and its name for screen readers; the ring and ✓ use the button's own colour. With
+   reduced motion the ring stands still. Busy is not "unavailable": no fade. */
+:is(.adm-btn, .adm-chip)[aria-busy='true'],
+:is(.adm-btn, .adm-chip)[data-done] {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+:is(.adm-btn, .adm-chip)[aria-busy='true']:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+:is(.adm-btn, .adm-chip)[aria-busy='true']::after,
+:is(.adm-btn, .adm-chip)[data-done]::after {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  -webkit-text-fill-color: currentColor;
+}
+
+:is(.adm-btn, .adm-chip)[aria-busy='true']::after {
+  content: '';
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: adm-spin 700ms linear infinite;
+}
+
+:is(.adm-btn, .adm-chip)[data-done]::after {
+  content: '✓';
+  font: 700 18px/18px var(--font-admin);
+  text-align: center;
+}
+
+@keyframes adm-spin {
+  to {
+    rotate: 1turn;
+  }
+}

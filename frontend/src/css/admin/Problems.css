@@ -1,0 +1,48 @@
+/* The Problems page (F7B-F): one line per kind, details on demand */
+.problems-section {
+  margin-top: var(--space-4);
+}
+
+.problems-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.problems-details {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.problems-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.problems-facts {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.problems-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.problems-seen {
+  padding: var(--space-3) var(--space-4);
+}
+
+.problems-seen > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}

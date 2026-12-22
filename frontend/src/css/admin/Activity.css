@@ -1,0 +1,86 @@
+/* Activity (F7C1-K): days as panels, one row per thing that happened */
+.activity-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.activity-day > h2 {
+  margin: 0;
+}
+
+.activity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: start;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.activity-row:last-child {
+  border-bottom: 0;
+}
+
+.activity-time {
+  padding-top: 2px;
+  color: var(--muted);
+}
+
+.activity-body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.activity-body p {
+  margin: 0;
+}
+
+.activity-what {
+  margin: 0;
+  font-weight: 600;
+}
+
+.activity-subject {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.activity-subject a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--ink);
+}
+
+.activity-details {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+.activity-details p {
+  margin: 0;
+}
+
+.activity-more {
+  justify-self: center;
+}
+
+@media (max-width: 639px) {
+  .activity-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .activity-time {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "teion-salon-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nodemon",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "oxlint",
+    "test:concurrency": "vitest run --project concurrency",
+    "check:writes": "node scripts/check-write-paths.js",
+    "preview:emails": "node scripts/preview-emails.js",
+    "check:load": "node scripts/load-check.js",
+    "restore:check": "node --env-file-if-exists=.env.restore scripts/after-restore.js"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.26.0",
+    "@upstash/ratelimit": "^2.2.0",
+    "@upstash/redis": "^1.39.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "luxon": "^3.7.2",
+    "mongoose": "^9.13.2",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2",
+    "jose": "^6.2.13",
+    "mongodb-memory-server": "^11.3.0",
+    "nodemon": "^3.1.14",
+    "oxlint": "^1.89.0",
+    "supertest": "^7.3.1",
+    "vitest": "^5.0.5"
+  }
+}

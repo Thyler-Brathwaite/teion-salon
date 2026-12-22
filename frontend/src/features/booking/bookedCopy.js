@@ -1,0 +1,25 @@
+// The Booked screen (12 §6, mockup #booked, F4-O; the not-found wording is new, F4-R).
+export const BOOKED_COPY = {
+  title: "You're booked",
+  greeting: (day, firstName) => (firstName ? `See you on ${day}, ${firstName}.` : `See you on ${day}.`),
+  service: 'Service',
+  when: 'When',
+  where: 'Where',
+  note: 'Your note',
+  // Pricing part 1
+  services: 'Services',
+  for: 'For',
+  forLine: 'Teion books the visit with you at the consultation',
+  hair: 'Your hair',
+  paidAtSalon: ', paid at the salon',
+  trinidad: 'Trinidad time',
+  address: 'Goodwill Road, Enterprise',
+  map: 'Open in Google Maps',
+  cancelUntil: (when) => `You can cancel online until ${when}. After that, please call {phone}.`,
+  cannotCancel: "This booking can't be cancelled online. Please call {phone}.",
+  viewAppointments: 'View my appointments',
+  home: 'Back to home',
+  missingTitle: 'Your booking',
+  missing: "We couldn't find that booking.",
+  seeAppointments: 'See my appointments',
+}

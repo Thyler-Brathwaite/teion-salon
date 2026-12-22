@@ -1,0 +1,20 @@
+/* Link for regulars (01 §3.58) */
+.regulars-dialog {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--ink);
+}
+
+.regulars-dialog .adm-text {
+  margin: 0;
+}
+
+/* Its word, not its box, lines up with the rest */
+.regulars-close {
+  margin-left: calc(-1 * var(--space-2) - 1px);
+}
+
+/* Takes no room until it has something to say */
+.regulars-said:empty {
+  display: none;
+}

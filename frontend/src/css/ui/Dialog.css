@@ -1,0 +1,161 @@
+/* A modal on the native <dialog> (F5-I): a bottom sheet on phones, a centred card from 768 px. */
+.dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  padding: var(--space-5) max(var(--page-margin), env(safe-area-inset-right))
+    max(var(--space-5), env(safe-area-inset-bottom)) max(var(--page-margin), env(safe-area-inset-left));
+  border: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-brand);
+  overscroll-behavior: contain;
+}
+
+.dialog[open] {
+  animation: dialog-rise var(--dur-base) var(--ease-out);
+}
+
+.dialog::backdrop {
+  background: var(--scrim-hero);
+}
+
+.dialog-body {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+/* Step D, idea 17: on phones the sheet has a handle and follows a downward drag; let go far enough (or fast)
+   and it closes like Keep, otherwise it springs back. The handle is a 44 px strip across the top that takes the
+   drag from the browser (touch-action: none); elsewhere a touch scrolls as usual (final review). */
+.dialog {
+  transition: translate var(--dur-sheet) var(--ease-drawer);
+}
+
+.dialog-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--target-min);
+  margin: calc(-1 * var(--space-5)) 0 var(--space-1);
+  touch-action: none;
+  cursor: grab;
+}
+
+.dialog-handle::before {
+  content: '';
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+@media (min-width: 768px) {
+  .dialog-handle {
+    display: none;
+  }
+
+  .dialog {
+    width: min(32rem, calc(100% - 2 * var(--page-margin)));
+    margin: auto;
+    padding: var(--space-6);
+    border-radius: var(--radius-sheet);
+  }
+}
+
+@keyframes dialog-rise {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The admin's Book sheet (F7A-H, spec §6): a bottom sheet below 768 px that rises 260 ms and leaves 200 ms the way
+   it came; a right side panel from 768 px that slides in 240 ms. Both on --ease-drawer. Opened or closed from the
+   keyboard (data-instant), it doesn't move; reduced motion fades it in 120 ms. */
+.dialog--panel {
+  font-family: var(--font-admin);
+  max-height: 92dvh;
+  transition:
+    translate 200ms var(--ease-drawer),
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+  translate: 0 100%;
+}
+
+.dialog--panel[open] {
+  animation: none;
+  translate: 0 0;
+  transition-duration: 260ms;
+}
+
+@starting-style {
+  .dialog--panel[open] {
+    translate: 0 100%;
+  }
+}
+
+.dialog--panel .dialog-body {
+  max-width: none;
+}
+
+.dialog--panel[data-instant],
+.dialog--panel[data-instant][open] {
+  transition: none !important;
+}
+
+@media (min-width: 768px) {
+  .dialog--panel {
+    width: min(480px, 100%);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    border-radius: 0;
+    border-left: 1px solid var(--rule);
+    translate: 100% 0;
+  }
+
+  .dialog--panel[open] {
+    translate: 0 0;
+    transition-duration: 240ms;
+  }
+
+  @starting-style {
+    .dialog--panel[open] {
+      translate: 100% 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* !important: base.css makes every transition instant under reduced motion; the sheet keeps a 120 ms fade (spec §6) */
+  .dialog--panel,
+  .dialog--panel[open] {
+    translate: 0 0;
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: 120ms !important;
+    transition-timing-function: linear;
+    transition-behavior: allow-discrete;
+  }
+
+  .dialog--panel[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog--panel[open] {
+      opacity: 0;
+    }
+  }
+}
+
+/* variant="admin": a centred card on the admin theme (the cancel dialog) */
+.dialog--admin {
+  font-family: var(--font-admin);
+}

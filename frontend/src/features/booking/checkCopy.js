@@ -1,0 +1,41 @@
+// Check and book, and the summary card (12 §6, mockup #book4, #book4c, #desk; F4-Q, F4-R).
+export const CHECK_COPY = {
+  service: 'Service',
+  when: 'When',
+  price: 'Price',
+  for: 'For',
+  edit: 'Edit',
+  change: 'Change',
+  editLabel: 'Edit your details',
+  payment: 'Payment is taken at the salon at your appointment.',
+  policy:
+    'You can cancel online within 48 hours of booking, as long as the appointment is more than 2 days away. After that, please call {phone}.',
+  shortNotice: "Because this appointment is less than 2 days away, you won't be able to cancel it online.",
+  // Pricing part 1: the note on every service, one hint under it (round 3)
+  noteLabel: 'Anything Teion should know? (optional)',
+  noteHint: 'Up to 500 characters',
+  noteHintExtensions: 'For example glueless or glued · up to 500 characters',
+  youPay: 'You pay at the salon',
+  setAside: (duration) => `We set aside ${duration} for you.`,
+  bundlesIncluded: '3 bundles included',
+  bundles: (n) => (n >= 6 ? '6 or more bundles' : `${n} bundles`),
+  questions: { bundles: 'How many bundles?', length: 'Hair length', thickness: 'Hair thickness' },
+  bundlesHint: 'Each bundle after 3 is +TTD 100',
+  chooseOne: 'Choose one.',
+  tickOne: 'Tick at least one.',
+  forLabel: "What's it for?",
+  aboutLabel: 'About your hair',
+  forHint: 'Tick all that apply',
+  notSureYet: 'Not sure yet',
+  oneVisit: 'In one visit?',
+  oneVisitYes: 'Yes, one visit',
+  oneVisitSeparate: 'Separate visits',
+  oneVisitNotSure: 'Not sure',
+  noteLeft: (n) => `${n} characters left`,
+  book: 'Book appointment',
+  booking: 'Booking…',
+  cardTitle: 'Your appointment',
+  cardEmpty: 'Choose a time to see your appointment here.',
+}
+
+export const NOTES_MAX = 500

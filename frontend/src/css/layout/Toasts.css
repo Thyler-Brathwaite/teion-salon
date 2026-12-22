@@ -1,0 +1,62 @@
+.Toastify {
+  --toastify-toast-min-height: var(--target-min);
+  --toastify-font-family: var(--font-brand);
+  /* The site's colours (step A2): a gold fill under black text with a plain black bar, whatever the toast's
+     type, so it stands out on the black and the bone parts alike (black vanished into the footer on phones);
+     the library's default bar is a rainbow gradient */
+  --toastify-color-light: var(--gold);
+  --toastify-text-color-light: var(--black);
+  --toastify-color-progress-light: var(--black);
+  --toastify-color-progress-success: var(--black);
+  --toastify-color-progress-error: var(--black);
+  --toastify-color-progress-info: var(--black);
+  --toastify-color-progress-warning: var(--black);
+  --toastify-z-index: var(--z-toast);
+}
+
+.Toastify__toast {
+  border-radius: var(--radius-control);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.Toastify__progress-bar {
+  height: 3px;
+}
+
+/* On phones the toast keeps a margin from the screen's edges and the home indicator */
+@media (max-width: 480px) {
+  .Toastify__toast-container--bottom-center {
+    padding: 0 var(--space-3) max(var(--space-3), env(safe-area-inset-bottom));
+  }
+}
+
+.toast-in {
+  animation: toast-in var(--dur-base) var(--ease-out) both;
+}
+
+.toast-out {
+  animation: toast-out var(--dur-fast) var(--ease-out) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

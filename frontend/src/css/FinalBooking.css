@@ -1,0 +1,69 @@
+.final {
+  padding: clamp(72px, 9vw, 120px) var(--page-margin);
+  font-family: var(--font-brand);
+}
+
+/* Direction B (OD-32): as the band scrolls in, its gold sweeps in from the left over bone (so the black text
+   reads at every point of it), then the button rises into place: translate only, so it is never faded while
+   it can take focus, and its press (transform) still works. Without motion the band is simply gold. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .final[data-field] {
+      position: relative;
+      isolation: isolate;
+      background: var(--bone);
+      view-timeline: --final;
+    }
+
+    .final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--gold-polish-fill) var(--gold);
+      animation: sweep linear both;
+      animation-timeline: --final;
+      /* entry ranges end once the band is fully on screen, which the footer below it guarantees even on a
+         tall window, where a cover range would stop short at the page bottom (FE-MOTION-22) */
+      animation-range: entry 0% entry 100%;
+    }
+
+    .final-btn {
+      animation: final-rise linear both;
+      animation-timeline: --final;
+      animation-range: entry 50% entry 100%;
+    }
+  }
+}
+
+.final-box {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 76px) var(--space-5);
+  border: 3px solid var(--ink);
+  text-align: center;
+}
+
+.final-title {
+  margin: 0;
+  font-size: var(--d2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.final-sub {
+  margin: var(--space-5) auto 0;
+  max-width: 46ch;
+  font: 400 var(--t-lead) / 1.5 var(--font-brand);
+  color: var(--ink);
+}
+
+.final-btn {
+  margin-top: 34px;
+  min-height: 58px;
+  padding: 0 34px;
+}
+
+@media (max-width: 479px) {
+  .final-btn { width: 100%; }
+}

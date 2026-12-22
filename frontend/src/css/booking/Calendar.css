@@ -1,0 +1,227 @@
+/* The month calendar (09 §9.2, round 2): white tiles for open days, a gold bar for few left,
+   a slash for full, nothing for closed; the choice is a gold tile with a 2 px black outline. */
+.day-step {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.cal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cal-month {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cal-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.cal-chev[data-disabled] {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.cal-grid {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.cal-dow {
+  padding-bottom: var(--space-1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cal-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  aspect-ratio: 1;
+  max-height: 64px;
+  margin-inline: auto;
+  width: 100%;
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: default;
+  outline: none;
+}
+
+.cal-day[data-outside-month] {
+  visibility: hidden;
+}
+
+.cal-day[data-state='available'],
+.cal-day[data-state='limited'] {
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Few left: a short gold bar under the numeral */
+.cal-day[data-state='limited']::after {
+  content: '';
+  position: absolute;
+  bottom: 18%;
+  left: 35%;
+  right: 35%;
+  height: 3px;
+  background: var(--gold);
+}
+
+/* Full: a light diagonal slash */
+.cal-day[data-state='full']::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.cal-day[data-selected] {
+  background: var(--select);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.cal-day[data-salon-today] .cal-num::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.cal-day[data-focus-visible] {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cal-day:active {
+  transform: scale(0.96);
+}
+
+/* An open day tints under a mouse and while pressed (2026-12-08, picks I and M); the chosen day keeps its gold */
+:is(.cal-day[data-state='available'], .cal-day[data-state='limited']):not([data-selected]):active {
+  background-color: color-mix(in srgb, var(--ink) var(--mix-press), var(--white));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.cal-day[data-state='available'], .cal-day[data-state='limited']):not([data-selected]):hover:not(:active) {
+    background-color: color-mix(in srgb, var(--ink) var(--mix-hover), var(--white));
+  }
+}
+
+.cal-num {
+  position: static;
+}
+
+.cal-empty {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.cal-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.cal-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-key-mark {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-control);
+}
+
+.cal-key-open,
+.cal-key-limited {
+  background: var(--white);
+}
+
+.cal-key-limited::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.cal-key-full {
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.cal-key-closed {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.cal-key-selected {
+  background: var(--select);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.cal-key-today::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* Step D, idea 12: a day chosen by pointer gives a small pop, once (MonthCalendar marks it cal-popped for a
+   moment); never for keys, a month change or a return to the step (final review) */
+@media (prefers-reduced-motion: no-preference) {
+  .cal-day.cal-popped[data-selected] {
+    animation: choice-pop 220ms var(--ease-out);
+  }
+}
+
+@keyframes choice-pop {
+  from {
+    scale: 0.9;
+  }
+}

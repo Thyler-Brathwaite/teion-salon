@@ -1,0 +1,302 @@
+/* Admin → Services (pricing part 2, P2-I/J; mockup services-admin.html, round 2). Direction B on tokens. */
+.svc-page {
+  max-width: 760px;
+}
+
+.svc-head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.svc-head .page-title {
+  margin: 0;
+}
+
+.svc-head .adm-text {
+  margin: 0;
+}
+
+.svc-head .adm-btn--primary {
+  justify-self: start;
+}
+
+@media (min-width: 640px) {
+  .svc-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .svc-head .adm-btn--primary {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.svc-notice:empty {
+  display: none;
+}
+
+.svc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.svc-row:last-child {
+  border-bottom: 0;
+}
+
+.svc-link {
+  display: grid;
+  gap: 2px;
+  min-height: var(--target-min);
+  align-content: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.svc-name {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.svc-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-mark {
+  justify-self: start;
+  margin-top: 2px;
+}
+
+/* Hidden differs by shape as well as tone: an outlined pill */
+.svc-mark--hidden {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.svc-link:focus-visible,
+.svc-move:focus-visible,
+.svc-archived summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.svc-moves {
+  display: flex;
+}
+
+.svc-move {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-press) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.svc-move:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+/* Pressed with a pointer (AdminShell's data-pressed, never set on a disabled arrow): shades and shrinks (pick M) */
+.svc-move[data-pressed] {
+  transform: scale(0.96);
+  background: color-mix(in srgb, var(--ink) var(--mix-press), var(--surface));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-move:hover:not(:disabled):not([data-pressed]) {
+    background: var(--surface);
+  }
+}
+
+.svc-archived summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  font: 700 1.125rem/1.3 var(--font-admin);
+  cursor: pointer;
+  list-style: none;
+}
+
+.svc-archived summary::-webkit-details-marker {
+  display: none;
+}
+
+.svc-archived summary::after {
+  content: '+';
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.svc-archived[open] summary {
+  border-bottom: 1px solid var(--rule);
+}
+
+.svc-archived[open] summary::after {
+  content: '−';
+}
+
+/* The form (P2-J): the admin panel, full height, the form scrolling between a fixed head and foot */
+.dialog--panel.svc-sheet {
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.svc-sheet .dialog-handle {
+  display: none;
+}
+
+.svc-sheet .dialog-body {
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .dialog--panel.svc-sheet {
+    width: min(520px, 100%);
+    padding: 0;
+  }
+}
+
+.svc-dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.svc-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.svc-dialog-head h2 {
+  margin: 0;
+  font: 700 1.125rem/1.3 var(--font-admin);
+}
+
+.svc-form {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.svc-fs {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.svc-fs legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  font: 700 1rem/1.3 var(--font-admin);
+}
+
+.svc-fs legend + * {
+  clear: both;
+}
+
+/* A radio or box beside a label that wraps keeps its size (critique finding 3) */
+.svc-fs .adm-choice input {
+  flex: none;
+}
+
+.svc-two {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 480px) {
+  .svc-two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.svc-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.adm-input[aria-invalid='true'],
+.adm-select[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.svc-conflict {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: 4px;
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+}
+
+.svc-conflict .adm-btn {
+  justify-self: start;
+}
+
+.svc-confirm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.svc-dialog-foot {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.svc-dialog-acts {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.svc-dialog-acts .adm-btn--primary {
+  flex: 1;
+}

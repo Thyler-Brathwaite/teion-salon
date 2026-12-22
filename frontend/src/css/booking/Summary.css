@@ -1,0 +1,122 @@
+/* Check and book, the summary card and the wide layout (mockup #book4, #book4c, #desk; F4-B). */
+.booking-cols {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* Tablets: the day above the times, the card under them. Desktops: the three side by side. */
+@media (min-width: 1024px) {
+  .booking-cols {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(280px, 0.9fr);
+  }
+}
+
+.check-content {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.booking-details {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.booking-details > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--white);
+  color: var(--black);
+}
+
+.booking-details dt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.booking-details dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.booking-details dd > span {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.booking-details small {
+  font-size: 0.9375rem;
+}
+
+.booking-details a {
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A white box with the gold edge: always black text, also inside the black summary card, whose
+   light ink would otherwise be inherited (owner report 2026-11-06: bone on white). */
+.check-warning {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--black);
+}
+
+/* The card (black field, gold button) */
+.summary-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summary-card .app-meta,
+.summary-card .app-body {
+  color: var(--ink);
+}
+
+.summary-card .app-meta a {
+  color: var(--ink);
+}
+
+.summary-book {
+  width: 100%;
+}
+
+.summary-card .field-label,
+.summary-card .field-hint,
+.summary-card .field-count {
+  color: var(--ink);
+}
+
+/* Pricing part 1: the questions and the note on Check (phone), and under the times (wide, round 3 figure 8) */
+.check-questions {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.booking-times-col {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.check-about {
+  padding-top: var(--space-6);
+  border-top: 2px solid var(--line);
+}

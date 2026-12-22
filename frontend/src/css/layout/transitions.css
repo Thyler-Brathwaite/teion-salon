@@ -1,0 +1,28 @@
+/* C10 (01 §3.26): page-to-page cross-fade through the browser's view transitions (React Router's
+   viewTransition on links that change the page). The old page fades out in 160 ms, the new one in over
+   240 ms; the header has its own name, so it never fades. Links only ask for one when motion is allowed. */
+.navbar {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-out var(--dur-fast) var(--ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in var(--dur-base) var(--ease-out) both;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}

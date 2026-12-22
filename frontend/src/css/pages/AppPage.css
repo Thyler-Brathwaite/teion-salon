@@ -1,0 +1,321 @@
+/* Customer app screens (09 §7): one condensed title, everything else normal-width Archivo at 16 px. */
+main:focus {
+  outline: none;
+}
+
+.app-page {
+  min-height: 70vh;
+  padding: calc(var(--header-height) + var(--space-7)) var(--page-margin) var(--space-9);
+  font-family: var(--font-brand);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.app-page > * {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.page-title {
+  margin-block: 0 var(--space-4);
+  font-family: var(--font-brand);
+  font-stretch: 75%;
+  font-weight: 900;
+  font-size: 1.875rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.page-title:focus {
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    font-size: 2.5rem;
+  }
+}
+
+.app-text {
+  margin-block: 0 var(--space-4);
+  max-width: var(--measure);
+  font-size: 1rem;
+}
+
+.app-text a,
+.app-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.app-notice {
+  margin-block: 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  max-width: var(--measure);
+  border-left: 4px solid var(--danger);
+  background: var(--surface);
+}
+
+.app-button {
+  min-height: var(--target-min);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--action);
+  color: var(--action-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* F3 app screens (F3-D): a gold title band over a bone working area. Type 20/18/16/15 (09 §7). */
+/* The header is sticky (in the flow) since F2, so the band starts right under it, and the bone area grows
+   to meet the footer. */
+.app-screen {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.app-screen > * {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.app-band {
+  padding: var(--space-5) var(--page-margin);
+  background: var(--bg-paint);
+  color: var(--ink);
+}
+
+.app-area {
+  flex: 1;
+  padding: var(--space-5) var(--page-margin) var(--space-9);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app-band-inner,
+.app-area-inner {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.app-band .page-title {
+  margin: 0;
+}
+
+.app-lede {
+  margin: var(--space-2) 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.app-body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.app-item {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.app-meta {
+  margin: var(--space-1) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.app-section {
+  margin: var(--space-6) 0 var(--space-1);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.app-list {
+  margin: var(--space-2) 0 0;
+  padding-left: 20px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.app-list li + li {
+  margin-top: 6px;
+}
+
+.app-callout {
+  padding: 14px var(--space-4);
+  background: var(--white);
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+.app-callout a,
+.app-list a,
+.app-body a,
+.app-meta a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.app-used {
+  font-weight: 600;
+}
+
+.app-banner {
+  margin-block: 0 var(--space-5);
+}
+
+.app-banner .app-link {
+  font-weight: 700;
+}
+
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out),
+    color var(--dur-press) var(--ease-out),
+    filter var(--dur-press) var(--ease-out);
+}
+
+/* Pick M: shrinks and shades while pressed. Black lifts toward its words; outline and danger take a tint. */
+.app-button:active:not(:disabled):not([aria-disabled='true']) {
+  transform: scale(0.96);
+  background-color: color-mix(in srgb, var(--action) 72%, var(--action-ink));
+}
+
+.app-button:disabled,
+.app-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-button-outline {
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.app-actions {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+
+.app-notice .app-actions {
+  margin-top: var(--space-3);
+}
+
+/* Two in a row (the invitation from Teion's link): closer together than to the text above, never touching */
+.app-actions + .app-actions {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .app-actions {
+    width: auto;
+  }
+  .app-actions + .app-actions {
+    margin: var(--space-5) 0 0 var(--space-3);
+  }
+}
+
+/* Account pages: My appointments · My details (F3-J) */
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-block: 0 var(--space-4);
+}
+
+.app-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+
+.app-nav-link[aria-current='page'] {
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-nav-link:hover {
+    box-shadow: inset 0 -2px 0 var(--line);
+  }
+
+  .app-nav-link[aria-current='page']:hover {
+    box-shadow: inset 0 -3px 0 var(--ink);
+  }
+}
+
+.app-prose > .app-section:first-child {
+  margin-top: 0;
+}
+
+.app-prose .app-body {
+  margin-top: var(--space-2);
+}
+
+/* Step D, idea 11: a waiting button shows a small turning ring before its words (the words still say what it
+   is doing). With reduced motion the ring stays still. */
+.app-button[aria-busy='true'] {
+  gap: var(--space-2);
+}
+
+.app-button[aria-busy='true']::before {
+  content: '';
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.app-button-outline:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--ink) 72%, var(--bg));
+  color: var(--bg);
+}
+
+/* Pick I: black lifts to charcoal under a mouse; an outline fills with ink */
+@media (hover: hover) and (pointer: fine) {
+  .app-button:hover:not(:active):not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--action) 85%, var(--action-ink));
+  }
+
+  .app-button-outline:hover:not(:active):not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+}

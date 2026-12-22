@@ -1,0 +1,330 @@
+/* Schedule (F7c part 1): four tabs in one line, scrolling sideways on a phone (F7C1-B) */
+.schedule-tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.schedule-tabs > .adm-chip {
+  flex: none;
+}
+
+.schedule-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.schedule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* A plain-words note (09 §19.6: a notice box instead of a pill) */
+.adm-notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--ink);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+/* The switch: aubergine when on (never the data purple, FE-ADM-25); the knob moves by transform only */
+.adm-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.adm-switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.adm-switch input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 150ms var(--ease-out);
+}
+
+.adm-switch input:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.adm-switch input:checked::after {
+  background: var(--primary-ink);
+  transform: translateX(16px);
+}
+
+.adm-switch input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Opening hours: one row per day; below 640 px the times go under the day and its switch */
+.oh {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.oh-week {
+  display: grid;
+}
+
+.oh-day {
+  display: grid;
+  grid-template-columns: 9rem 8rem 1fr;
+  align-items: start;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.oh-day:last-child {
+  border-bottom: 0;
+}
+
+.oh-day-name {
+  float: left;
+  padding: 0;
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.oh-periods {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2) var(--space-4);
+}
+
+.oh-period {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.oh-time .adm-select {
+  min-width: 8.5rem;
+}
+
+.oh-problem {
+  grid-column: 1 / -1;
+}
+
+.oh-outside {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+
+.oh-outside a {
+  display: inline-block;
+  min-height: var(--target-min);
+  padding: var(--space-2) 0;
+  color: var(--ink);
+}
+
+@media (max-width: 639px) {
+  .oh-day {
+    grid-template-columns: 1fr auto;
+  }
+
+  .oh-periods {
+    grid-column: 1 / -1;
+  }
+
+  .oh-period {
+    flex: 1 1 100%;
+  }
+
+  .oh-time {
+    flex: 1;
+  }
+
+  .oh-time .adm-select {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Closures (F7C1-E) */
+.closures {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.closures-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closure-dialog {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.closure-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.closure-row > .adm-field {
+  flex: 1 1 9rem;
+}
+
+.closure-conflicts ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+
+.closure-conflicts a {
+  display: block;
+  min-height: var(--target-min);
+  padding: var(--space-2) 0;
+  color: var(--ink);
+}
+
+/* Booking settings (F7C1-G): one readable column, read top to bottom */
+.settings {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+}
+
+.settings-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.settings-field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-group {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.settings-group > legend {
+  padding: 0 0 var(--space-2);
+  font-weight: 700;
+}
+
+.settings-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.settings-note {
+  margin-top: var(--space-1);
+}
+
+/* New-client windows (F7C1-I): the fill is data, so it is the one purple mark; the words carry it */
+.windows {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.window-main {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.window-fill {
+  display: block;
+  width: min(100%, 16rem);
+  height: 6px;
+  border-radius: 999px;
+  background: var(--data-tint);
+  overflow: hidden;
+}
+
+.window-fill > span {
+  display: block;
+  height: 100%;
+  background: var(--data-polish-bar) var(--data); /* deepens as it fills (01 §3.49) */
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+
+@media print, (forced-colors: active) {
+  .window-fill > span {
+    background-image: none;
+  }
+}
+
+.window-on {
+  align-self: end;
+}
+
+/* Follow-up D: cancel what the closure covers, then close */
+.closure-cancel {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.closure-conflicts .adm-error p {
+  margin: 0;
+}
+
+/* Follow-up E: Save pinned to the bottom of the screen while there are unsaved changes */
+.adm-savebar--pinned {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header);
+  padding: var(--space-2) 0 max(var(--space-2), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  animation: adm-savebar-in 200ms var(--ease-out);
+}
+
+/* Above the phone's bottom nav, which is fixed and already clears the safe area */
+body:has(.adm-bottombar) .adm-savebar--pinned {
+  bottom: calc(var(--adm-bottombar-h) + env(safe-area-inset-bottom));
+  padding-bottom: var(--space-2);
+}
+
+@keyframes adm-savebar-in {
+  from {
+    opacity: 0;
+  }
+}

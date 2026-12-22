@@ -1,0 +1,131 @@
+/* Form pieces for customer app screens (09 §7, 10 §10): 15 px labels, 16 px inputs, 14 px hints. */
+.app-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.field-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.field-hint,
+.field-count {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--danger);
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.input-area {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.input[aria-invalid='true'] {
+  border: 2px solid var(--danger);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  min-height: var(--target-min);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.check input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--black);
+}
+
+.check a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.error-summary {
+  padding: 14px var(--space-4);
+  background: var(--white);
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+
+.error-summary:focus-visible,
+.error-summary:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.error-summary-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-summary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--danger);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+}

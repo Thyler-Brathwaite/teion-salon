@@ -1,0 +1,341 @@
+/* The Book sheet's content (spec §4): steps in phone-call order, each answered one folded to a line with Change. */
+.book {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--ink);
+}
+
+.book-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.book-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.book-summary-label {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.book-summary-value {
+  grid-column: 1;
+  font-weight: 600;
+}
+
+.book-summary .adm-btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* The step that opens next leads the eye: a short rise and fade, no height animation (spec §6) */
+.book-step,
+.picker {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  animation: book-step-in var(--dur-fast) var(--ease-out);
+}
+
+@keyframes book-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-step,
+  .picker {
+    animation: none;
+  }
+}
+
+.book-step-title {
+  margin: 0;
+  padding: 0;
+  font: 700 1.125rem/1.3 var(--font-admin);
+}
+
+.book-step-title:focus {
+  outline: none;
+}
+
+.adm-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.adm-choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.book-service {
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.picker-list,
+.picker-others,
+.when-next {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker-option {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.picker-option[aria-selected='true'] {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.picker-name {
+  font-weight: 600;
+}
+
+.picker-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+}
+
+.picker-walkin {
+  justify-self: start;
+}
+
+.walkin {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.walkin-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.walkin-tier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.when {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.when-next {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.when-opening {
+  width: 100%;
+}
+
+.when-loading {
+  min-height: 96px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.when-times {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.when-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: var(--space-1);
+}
+
+.when-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.when-time:has(input:checked) {
+  border-color: var(--data);
+  box-shadow: inset 0 0 0 1px var(--data);
+}
+
+.when-time[data-blocked='hard'] {
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.when-why {
+  color: var(--muted);
+}
+
+.book-override {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.book-override-rule {
+  font-weight: 600;
+}
+
+.book-submit {
+  justify-self: stretch;
+}
+
+.adm-toast a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Pricing part 1 (P1-J): 1–4 services in groups, the total, and the length stepper */
+.book-services-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.book-service-group {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.book-service-group-name {
+  margin: 0;
+}
+
+.book-service {
+  padding-block: var(--space-2);
+}
+
+/* P2-K: a row is its name, then its time and price, as on the Services screen */
+.book-service-text {
+  display: grid;
+  gap: 2px;
+}
+
+.book-service-name {
+  font-weight: 600;
+}
+
+.book-service-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The total and what the block holds, in one line right above Continue */
+.book-total-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-length {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* No blank band between the length and Next openings (P2-K): the step's gap spaces them, not paragraph margins */
+.book-length p,
+.when > p {
+  margin: 0;
+}
+
+.book-length-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.book-length-step {
+  position: relative;
+  width: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0;
+}
+
+/* The − and + drawn as 20 px bars, so they read at the same weight on every font (P2-K) */
+.book-length-mark,
+.book-length-mark--plus::after {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.book-length-mark--plus::after {
+  content: '';
+  transform: rotate(90deg);
+}
+
+.book-length-value {
+  min-width: 10ch;
+  text-align: center;
+  font-weight: 700;
+}

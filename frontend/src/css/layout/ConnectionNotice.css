@@ -1,0 +1,15 @@
+/* Offline and "waking up" (09 §13): a black strip under the header. Empty, it takes no room but stays
+   rendered, so screen readers already watch the live region when a message arrives. */
+.connection-notice:not([data-shown]) {
+  padding: 0;
+}
+
+.connection-notice {
+  padding: var(--space-2) var(--page-margin);
+  background: var(--black);
+  color: var(--bone);
+  font-family: var(--font-brand);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+}

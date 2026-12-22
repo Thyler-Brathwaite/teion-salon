@@ -1,0 +1,94 @@
+/* One appointment (F7A-L): full page on a phone, a side panel over the page on a laptop. */
+.detail {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.detail-head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.detail-head p {
+  margin: 0;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.detail-block {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+/* Buttons in a block keep their own width at the start, not stretched or centred (F7b: Edit details) */
+.detail-block > .adm-btn,
+.detail-block > .adm-row-acts {
+  justify-self: start;
+}
+
+/* FE-ADM-73: after a switch to No-show, the "still a returning client" line sits under the button */
+.detail-actions > .detail-still {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.detail-block p {
+  margin: 0;
+}
+
+.detail-call {
+  justify-self: start;
+  margin: var(--space-1) 0;
+}
+
+.detail-notes {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.detail-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-activity {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.detail-activity summary {
+  min-height: var(--target-min);
+  cursor: pointer;
+}
+
+.detail-activity-row {
+  display: grid;
+}
+
+.detail-back {
+  justify-self: start;
+}
+
+.detail-panel-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-3);
+}
+
+.cancel-dialog {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--ink);
+}

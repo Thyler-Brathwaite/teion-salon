@@ -1,0 +1,363 @@
+/* "The chair today" (09 §11.1, F7A-E). Each kind has its own mark, never colour alone:
+   booked = purple fill with bone text; buffer = a surface tone step; free = white with an outline;
+   held = a dashed aubergine outline; closed = a diagonal hatch. */
+.chair-mark--appointment {
+  background: var(--data-polish-fill) var(--data); /* polished purple over the flat purple (01 §3.49) */
+  box-shadow: var(--data-polish-edge);
+  color: var(--data-ink);
+}
+
+/* Where background images are dropped or overridden, the block is flat purple */
+@media print, (forced-colors: active) {
+  .chair-mark--appointment {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+.chair-mark--buffer {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.chair-mark--free {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.chair-mark--hold {
+  background: var(--panel);
+  color: var(--ink);
+  outline: 2px dashed var(--ink);
+  outline-offset: -2px;
+}
+
+.chair-mark--closure {
+  background: repeating-linear-gradient(135deg, var(--surface) 0 5px, var(--panel) 5px 10px);
+  color: var(--muted);
+}
+
+.chair {
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+
+.chair-lane {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chair-block {
+  box-sizing: border-box;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.chair-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+
+.chair-link {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--target-min);
+  color: inherit;
+  text-decoration: none;
+}
+
+.chair-link:focus-visible,
+.chair-book:focus-visible,
+.chair-release:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.chair-mark--appointment .chair-link:focus-visible {
+  outline-color: var(--data-ink);
+  outline-offset: -3px;
+}
+
+.chair-name {
+  font-weight: 700;
+}
+
+.chair-what,
+.chair-when,
+.chair-state {
+  font-size: 0.9375rem;
+}
+
+.chair-state {
+  font-style: italic;
+}
+
+.chair-text {
+  font-size: 0.9375rem;
+}
+
+/* A started block is named in words ("In progress", "Ended") beside the now line, never dimmed: its text keeps its contrast */
+
+/* From 1024 px: one row across the day, widths in proportion */
+.chair--row {
+  padding-top: var(--space-6);
+}
+
+.chair--row .chair-lane {
+  position: relative;
+  height: 88px;
+}
+
+.chair--row .chair-block {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * 100%);
+  width: calc(var(--len) * 100% - 3px);
+  display: flex;
+  align-items: center;
+  padding: var(--space-2);
+}
+
+.chair--row .chair-link {
+  white-space: nowrap;
+}
+
+.chair--row .chair-body {
+  overflow: hidden;
+}
+
+.chair-axis {
+  position: absolute;
+  inset: var(--space-2) var(--space-4) auto;
+  height: 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.chair-axis span {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  transform: translateX(-50%);
+}
+
+.chair-now {
+  position: absolute;
+  top: var(--space-5);
+  bottom: var(--space-1);
+  left: calc(var(--space-4) + var(--at) * (100% - 2 * var(--space-4)));
+  width: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* Below 1024 px: a time list */
+.chair--column .chair-lane {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.chair--column .chair-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+}
+
+.chair--column .chair-block[data-kind='appointment'] {
+  min-height: 72px;
+}
+
+.chair-time {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.chair--column .chair-body {
+  justify-content: space-between;
+}
+
+.chair-book,
+.chair-release {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+}
+
+/* Keep 44 px targets on touch screens */
+@media (pointer: coarse) {
+  .chair-book,
+  .chair-release {
+    min-height: var(--target-min);
+  }
+}
+
+.chair-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.chair-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chair-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.chair-placeholder {
+  min-height: 180px;
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chair-mark--free:hover {
+    background: var(--bg);
+  }
+}
+
+/* A booking landing on the strip (spec §6): the block grows from its left edge with a fade, 220 ms, then a 1 px
+   purple ring fades out over 400 ms, once. Reduced motion: the global rule makes both instant. */
+.chair-block[data-landed] {
+  transform-origin: left center;
+  animation: chair-land 220ms var(--ease-out);
+}
+
+.chair-block[data-landed]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--data);
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  animation: chair-ring 400ms linear 220ms;
+}
+
+/* A slot freeing up (spec §6, F7B-R): the free block cross-fades in, with a blur at the midpoint, once */
+.chair-block[data-freed] {
+  animation: chair-freed 200ms var(--ease-out);
+}
+
+@keyframes chair-freed {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Reduced motion: no blur, a plain 120 ms fade (kept over base.css's 0.01 ms, as the sheet's fade is) */
+@media (prefers-reduced-motion: reduce) {
+  .chair-block[data-freed] {
+    animation: chair-fade 120ms linear !important;
+  }
+}
+
+@keyframes chair-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes chair-land {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
+}
+
+@keyframes chair-ring {
+  from {
+    opacity: 1;
+  }
+}
+
+/* Laptop strip: a block holds the name, the service and its state; the times are on the axis above, so the
+   block's own time range and the buffer's word stay for screen readers only, and nothing wraps or clips. */
+.chair--row .chair-lane {
+  height: 96px;
+}
+
+.chair--row .chair-when,
+.chair--row [data-kind='buffer'] .chair-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chair--row .chair-link {
+  min-height: 0;
+}
+
+.chair--row .chair-name,
+.chair--row .chair-what,
+.chair--row .chair-state,
+.chair--row .chair-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chair--row .chair-body {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.chair--row [data-kind='free'] .chair-body,
+.chair--row [data-kind='hold'] .chair-body {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.chair--row .chair-text {
+  max-width: 100%;
+}
+
+/* A sliver of free time (under about half an hour on the laptop strip): its words for screen readers only, and
+   a "+" button still named "Book 3:15 PM" */
+.chair--row .chair-block[data-narrow] {
+  padding: var(--space-1);
+}
+
+.chair--row .chair-block[data-narrow] .chair-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.chair--row .chair-block[data-narrow] .chair-book {
+  min-width: 0;
+  padding: 0 var(--space-2);
+}

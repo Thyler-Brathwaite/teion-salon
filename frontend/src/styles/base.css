@@ -1,0 +1,275 @@
+/* Base styles shared by every screen (09 §12, §15). */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+    'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-field],
+[data-theme] {
+  background: var(--bg-paint, var(--bg)); /* the gold field paints the polish over flat gold (01 §3.48) */
+  color: var(--ink);
+}
+
+main [id] {
+  scroll-margin-top: var(--header-height);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+main:focus-visible,
+main [id][tabindex='-1']:focus-visible {
+  outline: none; /* a section that took focus after an in-page link (useHashScroll) */
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  background: var(--black);
+  color: var(--bone);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--gold);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A toast's progress bar is its timer: its animation's end closes the toast, so it keeps its own duration
+   (step A2; a 0.01 ms bar made toasts vanish at once). It only shrinks; nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.Toastify__progress-bar),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Customer-site building blocks (09 §7): condensed capitals for headings only; sentence-case buttons. */
+.cond {
+  font-family: var(--font-brand);
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+/* Polished gold letters (01 §3.48): the logo's shine clipped to the text. Large text on black only (the darkest
+   stop is 3.34:1). On the innermost box that holds the text, so the hero's moving words keep their shine. The class
+   is doubled to outrank the component rules that set the flat gold (they load after this file). Flat gold where the
+   clip is unsupported; the system colour in forced colours, never transparent. */
+.gold-polish.gold-polish {
+  color: var(--gold);
+  /* room for a letter drawn past its box (an overhang, another engine's metrics): the clipped shine is painted only
+     inside the box, so without it the overhang would vanish. The margin cancels it, so the layout is unchanged. */
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .gold-polish.gold-polish {
+    background: var(--gold-polish-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .gold-polish.gold-polish {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Printed pages usually drop background images, which would leave the transparent letters blank: flat gold. */
+@media print {
+  .gold-polish.gold-polish {
+    background: none;
+    color: var(--gold);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  font: 700 var(--t-ui) / 1.1 var(--font-brand);
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+[data-field='black'] .btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* the shine passes under the words, as in the approved demo */
+  background: var(--gold-polish-fill) var(--gold);
+  color: var(--black);
+  box-shadow: var(--gold-polish-edge);
+}
+
+[data-field='gold'] .btn-primary,
+[data-field='bone'] .btn-primary {
+  background: var(--black);
+  color: var(--bone);
+}
+
+[data-field='gold'] .btn-outline,
+[data-field='bone'] .btn-outline {
+  border-color: var(--black);
+  color: var(--black);
+  background: transparent;
+}
+
+[data-field='black'] .btn-outline {
+  border-color: var(--gold);
+  color: var(--bone);
+  background: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-field='black'] .btn-outline:hover {
+    background: var(--gold-polish-fill) var(--gold);
+    color: var(--black);
+  }
+
+  [data-field='gold'] .btn-outline:hover,
+  [data-field='bone'] .btn-outline:hover {
+    background: var(--black);
+    color: var(--bone);
+  }
+}
+
+/* Weighted scrolling (C9, OD-31): Lenis's own rules. The browser's smooth scroll must not fight it, and a
+   dialog keeps its scroll to itself. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth dialog {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Press (2026-12-08, owner's pick M): every button shades as well as shrinking, so a press shows with a finger
+   and with reduced motion. Gold darkens; black lifts toward its words (it can't get darker). */
+[data-field='black'] .btn-primary:active,
+[data-field='black'] .btn-outline:active {
+  filter: brightness(0.88);
+}
+
+[data-field='black'] .btn-outline:active {
+  background-color: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
+[data-field='gold'] .btn-primary:active,
+[data-field='bone'] .btn-primary:active,
+[data-field='gold'] .btn-outline:active,
+[data-field='bone'] .btn-outline:active {
+  background-color: color-mix(in srgb, var(--black) 72%, var(--bone));
+  color: var(--bone);
+}
+
+/* Hover (picks E and I): black buttons lift to charcoal */
+@media (hover: hover) and (pointer: fine) {
+  [data-field='gold'] .btn-primary:hover:not(:active),
+  [data-field='bone'] .btn-primary:hover:not(:active) {
+    background-color: color-mix(in srgb, var(--black) 85%, var(--bone));
+  }
+}
+
+/* Pick E: a light crosses a gold button once under a mouse (700 ms, the owner's one exception to 300 ms; 09 §14).
+   With reduced motion there is no light; the gold brightens instead. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-field='black'] .btn-primary::after,
+  .navbar-book::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: var(--gold-shine);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+
+  [data-field='black'] .btn-primary:hover::after,
+  .navbar-book:hover::after {
+    transform: translateX(110%);
+    transition: transform 700ms var(--ease-out);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  [data-field='black'] .btn-primary:hover:not(:active),
+  .navbar-book:hover:not(:active) {
+    filter: brightness(1.08);
+  }
+}

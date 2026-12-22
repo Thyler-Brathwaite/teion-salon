@@ -1,0 +1,132 @@
+/* Landing motion (09 §14, F2 Task 11): the shared keyframes and masks. Each section's own CSS says when its
+   moment plays, always inside @media screen and (prefers-reduced-motion: no-preference), so reduced motion
+   gets the finished page and print is never held back. Reveals are animations with a backwards fill: when one
+   ends, the element's own style (hover, :active) takes over again. Only transform-family properties and
+   opacity move, plus the portrait's clip-path; nothing here changes the layout. */
+
+@keyframes hero-settle {
+  from { scale: 1.08; }
+}
+
+/* scroll-linked: follows the scroll both ways */
+/* one light across the hero's logo (01 §3.57; Hero.css) */
+@keyframes logo-shine {
+  from { translate: -110% 0; }
+  to { translate: 110% 0; }
+}
+
+@keyframes hero-drift {
+  to { translate: 0 30%; }
+}
+
+/* scroll-linked, direction B (OD-32): the hero recedes as the reader scrolls away */
+@keyframes hero-zoom {
+  to { transform: scale(var(--hero-zoom, 1.1)); }
+}
+
+@keyframes hero-dark {
+  to { opacity: 0.5; }
+}
+
+@keyframes hero-lag {
+  to { translate: 0 var(--hero-lag, 30svh); }
+}
+
+/* scroll-linked: About's words fill with ink */
+@keyframes ink {
+  from { opacity: 0.25; }
+}
+
+/* scroll-linked: a service card dealt in from a fanned hand */
+@keyframes deal {
+  from { transform: translateY(var(--deal-y, 48px)) rotate(var(--deal-tilt, 4deg)); }
+}
+
+/* scroll-linked: Meet Teion's text slides in to meet the portrait */
+@keyframes slide-in {
+  from { transform: translateX(48px); }
+}
+
+/* scroll-linked: the hours photo drifts behind its panel */
+@keyframes hours-drift {
+  from { translate: 0 -6%; }
+  to { translate: 0 6%; }
+}
+
+/* scroll-linked: the final band's gold sweeps in from the left; an explicit end, as wipe-up */
+@keyframes sweep {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* scroll-linked: the final button rises into place */
+@keyframes final-rise {
+  from { translate: 0 32px; }
+}
+
+@keyframes mask-rise {
+  from { translate: 0 105%; }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 12px);
+  }
+}
+
+/* an explicit end: an inset() can't interpolate to the element's own clip-path: none, it would flip halfway */
+@keyframes wipe-up {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* a rule drawing itself; --draw-from picks the axis (0 1 across, 1 0 down). One name for both axes:
+   changing an animation's name restarts it, so a breakpoint must never switch names (FE-MOTION-11) */
+@keyframes draw {
+  from { scale: var(--draw-from, 0 1); }
+}
+
+/* today's frame in the hours travels from Monday's cell; --marker-from is set in OpeningHours.css */
+@keyframes marker-slide {
+  from { translate: var(--marker-from); }
+}
+
+/* scroll-linked: the gallery wall slides left by its overflow (Gallery.css) */
+@keyframes wall-slide {
+  from { translate: 0 0; }
+  to { translate: calc(-1 * var(--wall-overflow, 0px)) 0; }
+}
+
+/* A word that rises from behind a mask. The padding gives the capitals room, and the negative margin
+   cancels it, so the line box is exactly what it was. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .about-mask {
+    overflow: clip;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+    vertical-align: bottom;
+  }
+
+  /* the hero's logo rises from behind its own box (01 §3.57); an image needs no room for capitals */
+  .hero-mark {
+    overflow: clip;
+  }
+}
+
+/* C8: the gallery's featured photo opening from a window, and the wall settling in */
+@keyframes window-open {
+  from { clip-path: inset(var(--window-y, 12%) var(--window-x, 18%)); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes window-settle {
+  from { scale: 1.08; }
+}
+
+@keyframes wall-settle {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}

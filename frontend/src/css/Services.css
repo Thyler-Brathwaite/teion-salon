@@ -1,0 +1,97 @@
+.services {
+  background: var(--bg);
+  color: var(--ink);
+  padding: clamp(72px, 9vw, 128px) var(--page-margin);
+  font-family: var(--font-brand);
+  /* Card height, shared by the real cards and the skeletons: 290 px plus the 120 px photo band on touch. */
+  --service-card-h: 410px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services { --service-card-h: 290px; }
+}
+
+.services-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.services-title {
+  margin: 0;
+  font-size: var(--d2);
+  color: var(--gold);
+  text-align: center;
+}
+
+.services-grid {
+  margin-top: 52px;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr;
+}
+
+/* Pricing part 1: seven group cards. From 600 px the rows wrap and a short last row is centred
+   (four across and three under them at 1440 px, round 3 figure 13). */
+@media (min-width: 600px) {
+  .services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    --cols: 2;
+  }
+
+  .services-grid > * {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * 22px) / var(--cols));
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid { --cols: 3; }
+}
+
+@media (min-width: 1280px) {
+  .services-grid { --cols: 4; }
+}
+
+.services-price-note {
+  margin: 28px auto 0;
+  max-width: var(--measure);
+  text-align: center;
+  font: 400 var(--t-body) / 1.5 var(--font-brand);
+}
+
+.service-skeleton {
+  min-height: var(--service-card-h);
+  background: var(--line);
+  opacity: 0.35;
+}
+
+.services-note {
+  margin: 52px auto 0;
+  max-width: var(--measure);
+  text-align: center;
+  font: 400 var(--t-lead) / 1.5 var(--font-brand);
+}
+
+.services-note a {
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.services-cta {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.services-cta-text {
+  margin: 0;
+  font: 400 var(--t-lead) / 1.4 var(--font-brand);
+}

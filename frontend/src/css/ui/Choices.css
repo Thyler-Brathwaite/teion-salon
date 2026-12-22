@@ -1,0 +1,100 @@
+/* ui/Choices: labelled radio and checkbox groups (pricing part 1, round 3 figures 3, 4 and 8).
+   44 px rows; the chosen row's mark fills (radio) or ticks (checkbox), so state is never colour alone. */
+.choices {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.choices-legend {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.choices-hint {
+  margin-top: calc(var(--space-1) * -1);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.choices-options {
+  display: grid;
+  gap: 2px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+  padding: 10px var(--space-4);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.choice-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+}
+
+.choice-radio .choice-mark {
+  border-radius: 50%;
+}
+
+.choice[data-selected] {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.choice-radio[data-selected] .choice-mark::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.choice-check[data-selected] .choice-mark {
+  background: var(--ink);
+}
+
+.choice-check[data-selected] .choice-mark::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.choice[data-focus-visible] {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+.choices[data-invalid] .choices-options {
+  box-shadow: -4px 0 0 var(--danger);
+}
+
+.choices-error {
+  color: var(--danger);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}

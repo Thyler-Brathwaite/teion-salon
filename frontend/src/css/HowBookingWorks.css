@@ -1,0 +1,127 @@
+.how {
+  padding: clamp(72px, 9vw, 120px) var(--page-margin);
+  font-family: var(--font-brand);
+}
+
+.how-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.how-title {
+  margin: 0;
+  font-size: var(--d2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.how-steps {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 32px 40px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.how-step {
+  position: relative;
+  padding-top: 24px;
+}
+
+/* the step's 4 px rule, as a layer of its own so it can draw itself (absolute, so it never takes a grid cell) */
+.how-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: var(--ink);
+}
+
+/* Where backgrounds are dropped (print, forced colours) the rule is a plain border again, as before B */
+@media print, (forced-colors: active) {
+  .how-step {
+    border-top: 4px solid;
+    padding-top: 20px;
+  }
+
+  .how-step::before {
+    display: none;
+  }
+}
+
+/* Direction B (OD-32): as the steps scroll in, their rules draw left to right one after another, both ways: a
+   line running through the steps (down the list on phones, across it from 900 px). A drawn rule marks the step
+   reached, by shape, not colour. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .how-steps {
+      view-timeline: --how-steps;
+    }
+
+    .how-step::before {
+      --draw-from: 0 1;
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: --how-steps;
+      animation-range: cover calc(10% + var(--i, 0) * 12%) cover calc(22% + var(--i, 0) * 12%);
+    }
+  }
+}
+
+.how-h3 {
+  margin: 0;
+  font-size: var(--d3);
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .how-step {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+.how-text {
+  margin: 12px 0 0;
+  max-width: 46ch;
+  font: 400 var(--t-body) / 1.6 var(--font-brand);
+  color: var(--ink);
+}
+
+.how-tel {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.how-rules {
+  margin-top: 52px;
+  display: grid;
+  gap: 28px 40px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .how-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.how-actions {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (max-width: 479px) {
+  .how-actions .btn { width: 100%; }
+}

@@ -1,0 +1,134 @@
+/* Today (spec §3): the strip across the top on a laptop, Up next and Needs you side by side under it;
+   one column on a phone (Up next, the vertical strip, Needs you). */
+.today-head {
+  align-items: flex-start;
+}
+
+/* F7B-J: Back to today keeps its space on today, so the arrows never move */
+.today-back[data-hidden] {
+  visibility: hidden;
+}
+
+/* On a phone the buttons take their own line, so a longer day name can't move them */
+@media (max-width: 767px) {
+  .today-head .adm-head-actions {
+    width: 100%;
+  }
+}
+
+.today-sub {
+  margin-top: var(--space-1);
+  min-height: 1lh; /* the hours line keeps its space before the hours arrive (FE-TODAY-CLS-01) */
+}
+
+.today-fresh {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+}
+
+.today-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.up-next-body {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.up-next-body p {
+  margin: 0;
+}
+
+.up-next-name {
+  font: 700 1.25rem/1.3 var(--font-admin);
+}
+
+.up-next-call {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+/* Up next and Tomorrow while their data is on its way: bars in the real lines, so the panels keep their height */
+.today-bar {
+  display: inline-block;
+  width: 9em;
+  height: 0.9em;
+  border-radius: 4px;
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.today-bar--wide {
+  width: 12em;
+}
+
+.today-bar--short {
+  width: 6em;
+}
+
+.today-bar--button {
+  display: block;
+  width: 13rem;
+  height: var(--target-min);
+}
+
+.needs-you {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.needs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.needs-row p {
+  margin: 0;
+}
+
+.needs-error {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 639px) {
+  .needs-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A resolved "Needs you" row fades out in 150 ms; the rows below then settle by transform (NeedsYou.jsx) */
+.needs-row {
+  transition: opacity 150ms linear;
+}
+
+.needs-row[data-leaving] {
+  opacity: 0;
+}
+
+/* Below 640 px a row's actions go under its words (more specific than .adm-row, which loads later) */
+@media (max-width: 639px) {
+  .needs-list .needs-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Up next with the Tomorrow line under it (F7B-I) */
+.today-side {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hold-status {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.today-grid--solo {
+  grid-template-columns: minmax(0, 1fr);
+}

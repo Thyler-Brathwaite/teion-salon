@@ -1,0 +1,130 @@
+/* Appointments (F7A-K): Today above All appointments; a table from 1024 px, two-line rows below. */
+.appts-today,
+.appts-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appts-today-link,
+.appts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.appts-row {
+  display: grid;
+  gap: 2px;
+}
+
+.appts-today li:last-child .appts-today-link {
+  border-bottom: 0;
+}
+
+.appts-time {
+  min-width: 5.5rem;
+  font-weight: 600;
+}
+
+.appts-filters {
+  display: grid;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.appts-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.adm-chip {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 0.9375rem/1 var(--font-admin);
+  cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out);
+}
+
+.adm-chip[aria-pressed='true'],
+.adm-chip[aria-selected='true'] {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.adm-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.appts-custom,
+.appts-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+.appts-search {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .appts-selects {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .appts-search {
+    grid-column: auto;
+  }
+}
+
+.appts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.appts-table th,
+.appts-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.appts-table th {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.appts-table a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .appts-table tbody tr:hover,
+  .appts-row:hover,
+  .appts-today-link:hover {
+    background: var(--bg);
+  }
+}
+
+/* Today's rows: the time in its own column, so every row lines up */
+.appts-today-link {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+}

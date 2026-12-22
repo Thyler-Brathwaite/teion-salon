@@ -1,0 +1,208 @@
+/* Admin navigation (09 §11.2, F7A-C): sidebar from 1024 px, top bar 768–1023, phone bars below.
+   The current item has the neutral pill (surface tone) and aria-current; purple is never on navigation (FE-ADM-25). */
+.adm-plate {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg);
+}
+
+.adm-plate--small {
+  display: inline-flex;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+}
+
+.adm-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.adm-plate--small .adm-logo {
+  height: 28px;
+}
+
+.adm-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border-right: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.adm-side-nav,
+.adm-menu-nav {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-4) var(--space-3);
+}
+
+.adm-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 1rem/1 var(--font-admin);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.adm-nav-link[aria-current='page'] {
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.adm-nav-link:focus-visible,
+.adm-quiet-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The count is data, so it may carry the purple tint (09 §11.1) */
+.adm-count {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--data-polish-tint) var(--data-tint); /* polished lilac (01 §3.49) */
+  color: var(--data);
+  font: 600 0.875rem/1 var(--font-admin);
+  white-space: nowrap;
+}
+
+@media print, (forced-colors: active) {
+  .adm-count {
+    background-image: none;
+  }
+}
+
+.adm-side-foot {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.adm-quiet-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 400 0.9375rem/1 var(--font-admin);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-press) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+/* Sign out and View site tint under a mouse; pressed with a pointer they shade and shrink as rows (2026-12-08,
+   picks Q and M; 2026-12-09). data-pressed is set by AdminShell, so a keyboard press never moves or shades. */
+.adm-quiet-link[data-pressed] {
+  transform: scale(0.99);
+  background-color: color-mix(in srgb, var(--ink) var(--mix-press), transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .adm-quiet-link:hover:not([data-pressed]) {
+    background-color: color-mix(in srgb, var(--ink) var(--mix-hover), transparent);
+  }
+}
+
+/* Tablet */
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.adm-topbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: 0 var(--page-margin);
+}
+
+.adm-topbar-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.adm-menu-panel {
+  border-top: 1px solid var(--rule);
+  padding-bottom: var(--space-2);
+}
+
+/* Phone */
+.adm-phonetop {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 48px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.adm-phonetop-title {
+  font: 700 1.0625rem/1 var(--font-admin);
+}
+
+/* The phone's bottom bar height (its 52 px links, 8 px padding and 1 px top rule); things pinned above it use this */
+:root {
+  --adm-bottombar-h: 61px;
+}
+
+.adm-bottombar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: var(--space-1) var(--space-2) max(var(--space-1), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.adm-bottombar .adm-nav-link {
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 52px;
+  padding: 0 var(--space-1);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.adm-bottombar .adm-count {
+  padding: 2px 6px;
+  font-size: 0.75rem;
+}
+
+.adm-more-panel {
+  position: fixed;
+  inset: auto 0 calc(var(--adm-bottombar-h) + env(safe-area-inset-bottom));
+  z-index: var(--z-header);
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+  box-shadow: var(--shadow-lift);
+}

@@ -1,0 +1,419 @@
+/* Account screens (09 §10, mockup customer.html #appts, #cancel, #standby). App-screen type: 20/18/16/15 px. */
+
+/* Upcoming · Past: two links styled as one segmented control (F5-B) */
+.appt-tabs {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--ink);
+}
+
+/* Step D, idea 13: one black marker under the current tab, which slides to the other when it changes */
+.appt-tabs::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 50%;
+  background: var(--ink);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.appt-tabs:has(.appt-tab:nth-child(2)[aria-current='page'])::before {
+  translate: 100%;
+}
+
+.appt-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.appt-tab[aria-current='page'] {
+  color: var(--bg);
+}
+
+.appt-count {
+  margin: var(--space-4) 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.appt-count:empty {
+  margin: 0;
+}
+
+/* The rows: white tiles on bone, the whole tile clickable through the date link */
+.appt-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appt {
+  position: relative;
+  padding: var(--space-4);
+  background: var(--white);
+}
+
+.appt-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.appt-link {
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.appt-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.appt-link:focus-visible {
+  outline: none;
+}
+
+.appt:has(.appt-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.appt-meta,
+.appt-cancel {
+  margin: var(--space-1) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* The call link sits above the stretched link, never inside it (F5-E) */
+.appt-raised {
+  position: relative;
+  z-index: 1;
+}
+
+.appt-cancel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pill-confirmed {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.appt-more {
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+.appt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.appt-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* The Past filter (F5-F) */
+.past-filter {
+  margin-top: var(--space-4);
+}
+
+.past-filter-summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.past-filter-fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.past-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .past-filter-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .appt-more {
+    width: auto;
+  }
+}
+
+/* The appointment page (F5-H) */
+.appt-status {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.appt-status .app-section {
+  margin: 0;
+}
+
+.appt-status .app-section:focus {
+  outline: none;
+}
+
+.appt-status .app-section:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Destructive: the danger colour as outline and text, never a fill (Global Constraints) */
+.app-button-danger {
+  border: 2px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+}
+
+.appt-cancel-button {
+  width: 100%;
+}
+
+/* The cancel dialog (F5-I) */
+.dialog-title {
+  margin: 0;
+}
+
+.dialog-form,
+.dialog-outcome {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.dialog-action {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .appt-cancel-button {
+    width: auto;
+  }
+}
+
+/* The standby list (F5-M, F5-N) */
+.standby-heading {
+  margin-top: 0;
+}
+
+.standby-heading:focus {
+  outline: none;
+}
+
+.standby-heading:focus-visible,
+.standby-entry:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.standby-entry:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.standby-leave {
+  margin-top: var(--space-3);
+}
+
+.standby-ask {
+  margin-top: var(--space-3);
+}
+
+.standby-ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.standby-join {
+  margin-top: var(--space-6);
+}
+
+.standby-form {
+  margin-top: var(--space-4);
+}
+
+.standby-submit {
+  width: 100%;
+}
+
+/* The part of the day (step D, idea 18): three tiles in a row that wrap; the chosen one is gold under black
+   text, its ring the focus colour; state by the filled dot as well as the fill */
+.standby-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.standby-part {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--black);
+  font: 400 var(--t-body) / 1.2 var(--font-brand);
+  cursor: pointer;
+}
+
+.standby-part input {
+  margin: 0;
+  font-size: 1rem;
+  accent-color: var(--black);
+}
+
+.standby-part:has(input:checked) {
+  background: var(--gold);
+  border-color: var(--black);
+}
+
+.standby-part:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.standby-part:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.standby-not-approved {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .standby-submit {
+    width: auto;
+  }
+}
+
+/* Step D, idea 14: the row says it opens (an arrow), lifts under a pointer, and the rows arrive once in a short
+   cascade, 45 ms apart (--i, eight steps at most) */
+.appt-arrow {
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .appt {
+    transition:
+      translate var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .appt:hover {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .appt:hover .appt-arrow {
+    translate: 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .appt-list .appt {
+    --rise: 10px;
+    animation: rise 320ms var(--ease-out) calc(var(--i, 0) * 45ms) backwards;
+  }
+
+  /* idea 16: a status that changed in place settles in from a soft blur */
+  .pill[data-changed] {
+    animation: pill-settle 360ms var(--ease-out);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 12px);
+  }
+}
+
+@keyframes pill-settle {
+  from {
+    opacity: 0.3;
+    filter: blur(4px);
+    scale: 0.96;
+  }
+}
+
+/* idea 15: the row's own Cancel, above the stretched link */
+.appt-row-cancel {
+  margin-top: var(--space-3);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+}
+
+/* Danger keeps its outline under a mouse and when pressed: a red tint, never a fill */
+.app-button-danger:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--danger) var(--mix-press), var(--white)); /* over white: red words 4.5:1+ */
+  color: var(--danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-button-danger:hover:not(:active):not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--danger) var(--mix-hover), var(--white));
+    color: var(--danger);
+  }
+}

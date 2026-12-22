@@ -1,0 +1,43 @@
+/* Admin shell (Direction B, "The wallpaper"): Epilogue, bone ground, the logo on a black plate (09 §11, F7A-C). */
+.admin-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-admin);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.admin-shell--wide {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.admin-main {
+  min-width: 0;
+  padding: var(--space-6) var(--page-margin) var(--space-8);
+}
+
+.admin-shell--wide .admin-main {
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+
+/* The phone's bottom bar is fixed: keep the last row above it */
+.admin-shell--phone .admin-main {
+  padding: var(--space-4) var(--space-4) calc(var(--space-9) + env(safe-area-inset-bottom));
+}
+
+.admin-main:focus {
+  outline: none;
+}
+
+.admin-shell .page-title {
+  margin: 0;
+  font-family: var(--font-admin);
+  font-size: 1.5rem;
+  font-stretch: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
