@@ -3,8 +3,14 @@
   color: var(--ink);
   padding: clamp(72px, 9vw, 128px) var(--page-margin);
   font-family: var(--font-brand);
-  /* Card height, shared by the real cards and the skeletons: 290 px plus the 120 px photo band on touch. */
-  --service-card-h: 410px;
+  /* Card height, shared by the real cards and the skeletons. Touch: the 200 px photo band (Teion's photos,
+     2026-12-23) plus the tallest card's words, measured: 420 px on a phone, 450 px from 600 px, where two
+     columns wrap the lines more. A mouse: 290 px, the photo being a hover layer. */
+  --service-card-h: 420px;
+}
+
+@media (min-width: 600px) {
+  .services { --service-card-h: 450px; }
 }
 
 @media (hover: hover) and (pointer: fine) {
