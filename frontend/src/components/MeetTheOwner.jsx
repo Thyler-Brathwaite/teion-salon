@@ -14,7 +14,7 @@ export default function MeetTheOwner() {
       id="owner"
       data-field="black"
       className="owner"
-      style={near ? { '--owner-bg': `url(${IMAGES.about.src})` } : undefined}
+      style={near ? { '--owner-bg': `url(${IMAGES.ownerBackground.src})` } : undefined}
     >
       <div className="owner-inner">
         <div className="owner-pic">

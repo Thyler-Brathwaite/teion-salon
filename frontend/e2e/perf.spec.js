@@ -111,15 +111,16 @@ test('FE-PERF-03: Meet Teion\'s and Opening hours\' photos load only near the sc
   const urls = recordRequests(page)
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  expect(urls.some((u) => /\/salon-bg-[^/]*\.webp/.test(u))).toBe(false)
+  expect(urls.some((u) => /\/teion-styling-[^/]*\.webp/.test(u))).toBe(false)
   expect(await styleOf(page, '#owner')).not.toContain('--owner-bg')
   expect(await styleOf(page, '#contact')).not.toContain('--hours-bg')
   await page.evaluate(() => document.querySelector('#contact').scrollIntoView())
-  await expect.poll(() => urls.some((u) => /\/salon-bg-[^/]*\.webp/.test(u))).toBe(true)
+  await expect.poll(() => urls.some((u) => /\/teion-styling-[^/]*\.webp/.test(u))).toBe(true)
   await expect.poll(() => styleOf(page, '#contact')).toContain('--hours-bg')
   // a jump straight to #contact passes Meet Teion without it coming near; scrolling back to it loads it
   await page.evaluate(() => document.querySelector('#owner').scrollIntoView())
   await expect.poll(() => styleOf(page, '#owner')).toContain('--owner-bg')
+  expect(await styleOf(page, '#owner')).toMatch(/salon-room/)
 })
 
 test('FE-PERF-03b: arriving at #contact from a link shows the hours photo', async ({ page }) => {
