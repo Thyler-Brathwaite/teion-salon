@@ -9,7 +9,7 @@ export default function SignUpPage() {
   const [params] = useSearchParams()
   const redirectUrl = safeRedirect(redirectFrom(params))
   return (
-    <section className="app-page" data-field="bone">
+    <section className="app-page auth-page" data-field="bone">
       <Seo noindex />
       <PageTitle>Create your account</PageTitle>
       <p className="app-text">

@@ -16,6 +16,12 @@ main:focus {
   margin-inline: auto;
 }
 
+/* Sign in and sign up (2026-12-23): Clerk's box is 25rem wide, so the heading, its line and the box stand in one
+   column that wide, centred on the page (they sat on the left of the wide column). A phone is narrower anyway. */
+.app-page.auth-page > * {
+  max-width: 25rem;
+}
+
 .page-title {
   margin-block: 0 var(--space-4);
   font-family: var(--font-brand);
