@@ -1,6 +1,5 @@
 // Every image slot reads from here (OD-21: placeholders until the owner supplies the final set).
 import hero from '../assets/hero-1.webp'
-import heroPhone from '../assets/hero-2.webp'
 import about from '../assets/salon-room.webp'
 import owner from '../assets/the-owner.webp'
 import hoursBackground from '../assets/salon-bg.webp'
@@ -23,8 +22,7 @@ import logoLarge from '../assets/logo-hero-1280.webp'
 import { HERO_LOGO_SIZES } from './heroLogo.js'
 
 export const IMAGES = {
-  hero: { src: hero, alt: '' },
-  heroPhone: { src: heroPhone, alt: '' }, // below 1024 px, as on the site before F2 (Ruling H)
+  hero: { src: hero, alt: '' }, // the scissors, on every screen (16 Dec pick; the phone-only photo of Ruling H is gone)
   // the hero's name is the logo (01 §3.57): two renditions of logo.png, picked by srcset; width/height are the large one's
   // src is the small file: a browser that fetches src before choosing (WebKit) then never takes the large one
   heroLogo: { src: logoSmall, srcSet: `${logoSmall} 720w, ${logoLarge} 1280w`, sizes: HERO_LOGO_SIZES, alt: "Teion's Salon", width: 1280, height: 569 },

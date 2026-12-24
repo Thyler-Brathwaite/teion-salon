@@ -14,14 +14,12 @@ function recordRequests(page) {
   return urls
 }
 
-test('FE-PERF-02: each device downloads only its own hero photo, which index.html names', async ({ page }) => {
+test('FE-PERF-02: every device downloads the one hero photo, which index.html names', async ({ page }) => {
   const urls = recordRequests(page)
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  const wide = page.viewportSize().width >= 1024
-  const [mine, other] = wide ? [/\/hero-1-[^/]*\.webp/, /\/hero-2-[^/]*\.webp/] : [/\/hero-2-[^/]*\.webp/, /\/hero-1-[^/]*\.webp/]
-  expect(urls.some((u) => mine.test(u))).toBe(true)
-  expect(urls.some((u) => other.test(u))).toBe(false)
+  expect(urls.filter((u) => /\/hero-1-[^/]*\.webp/.test(u))).toHaveLength(1)
+  expect(urls.some((u) => /\/hero-2-[^/]*\.webp/.test(u))).toBe(false)
 
   const html = await (await page.request.get('/')).text()
   const head = await page.evaluate(() =>
@@ -34,8 +32,7 @@ test('FE-PERF-02: each device downloads only its own hero photo, which index.htm
     })),
   )
   const expected = [
-    { href: expect.stringMatching(/^\/assets\/hero-1-[^/]+\.webp$/), media: '(min-width: 1024px)', priority: 'high', srcset: '', sizes: '' },
-    { href: expect.stringMatching(/^\/assets\/hero-2-[^/]+\.webp$/), media: '(max-width: 1023px)', priority: 'high', srcset: '', sizes: '' },
+    { href: expect.stringMatching(/^\/assets\/hero-1-[^/]+\.webp$/), media: 'all', priority: 'high', srcset: '', sizes: '' },
     // the hero's logo (01 §3.57): phones name the small file their <img> takes, wider screens (only) get the
     // <img>'s own srcset and sizes
     // the logo keeps the default priority: the photo is the page's largest paint (final review)

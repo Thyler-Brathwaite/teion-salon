@@ -21,7 +21,7 @@ export default function Hero() {
       id="top"
       data-field="black"
       className="hero"
-      style={{ '--hero-image': `url(${IMAGES.hero.src})`, '--hero-image-phone': `url(${IMAGES.heroPhone.src})` }}
+      style={{ '--hero-image': `url(${IMAGES.hero.src})` }}
     >
       <div className="hero-frame" aria-hidden="true">
         <div className="hero-photo" />

@@ -39,8 +39,7 @@ export function entryScripts(html) {
 // CSS background, so without them the browser finds it only after the JS has run. The hero photos are named by
 // a head script that preloads them on the landing page only (final review, Important 2).
 const PRELOAD_CHECKS = {
-  heroDesktop: /<script>[^<]*"[^"]*\/hero-1-[^"]*\.webp","\(min-width: 1024px\)"/,
-  heroPhone: /<script>[^<]*"[^"]*\/hero-2-[^"]*\.webp","\(max-width: 1023px\)"/,
+  hero: /<script>[^<]*"[^"]*\/hero-1-[^"]*\.webp","all"/,
   heroLogo: /<script>[^<]*logo-hero-720-[^" ]*\.webp 720w, [^" ]*logo-hero-1280-[^" ]*\.webp 1280w/,
   font: /<link rel="preload" as="font" type="font\/woff2" href="[^"]*\/archivo-latin-wdth-normal-[^"]*\.woff2" crossorigin/,
 }
