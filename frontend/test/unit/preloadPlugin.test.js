@@ -5,7 +5,6 @@ import { LOGO_PRELOAD, PRELOADS, afterViewport, preloadTags } from '../../src/pe
 import { HERO_LOGO_SIZES } from '../../src/content/heroLogo.js'
 
 const HERO = { fileName: 'assets/hero-1-AbC.webp', originalFileNames: ['src/assets/hero-1.webp'] }
-const PHONE = { fileName: 'assets/hero-2-DeF.webp', originalFileNames: ['src/assets/hero-2.webp'] }
 const FONT = {
   fileName: 'assets/archivo-latin-wdth-normal-XyZ.woff2',
   originalFileNames: ['node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'],
@@ -18,7 +17,7 @@ const OTHER = { fileName: 'assets/salon-bg-QqQ.webp', originalFileNames: ['src/a
 
 describe('preloadTags (FE-PERF-02)', () => {
   it('preloads the font with a tag, and the hero photos with a head script', () => {
-    const [script, font] = preloadTags([OTHER, HERO, FONT, PHONE, ...LOGOS])
+    const [script, font] = preloadTags([OTHER, HERO, FONT, ...LOGOS])
     expect(font).toEqual({
       tag: 'link',
       attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/assets/archivo-latin-wdth-normal-XyZ.woff2', crossorigin: true },
@@ -52,17 +51,16 @@ describe('preloadTags (FE-PERF-02)', () => {
   })
 
   it('on a phone the script adds no srcset preload for the logo', () => {
-    const [script] = preloadTags([HERO, FONT, PHONE, ...LOGOS])
+    const [script] = preloadTags([HERO, FONT, ...LOGOS])
     const links = run(script, '/', 390)
     expect(links.filter((l) => l.imageSrcset)).toEqual([])
     expect(links.map((l) => l.href)).toContain('/assets/logo-hero-720-abc.webp')
   })
 
-  it('on the landing page the script adds one preload per hero photo, by media query and with high priority', () => {
-    const [script] = preloadTags([HERO, FONT, PHONE, ...LOGOS])
+  it('on the landing page the script adds the one hero photo, for every width and with high priority', () => {
+    const [script] = preloadTags([HERO, FONT, ...LOGOS])
     expect(run(script, '/')).toEqual([
-      { rel: 'preload', as: 'image', href: '/assets/hero-1-AbC.webp', media: '(min-width: 1024px)', fetchPriority: 'high' },
-      { rel: 'preload', as: 'image', href: '/assets/hero-2-DeF.webp', media: '(max-width: 1023px)', fetchPriority: 'high' },
+      { rel: 'preload', as: 'image', href: '/assets/hero-1-AbC.webp', media: 'all', fetchPriority: 'high' },
       // phones name the small file directly, the one their <img> takes. The logo keeps the default priority, so the
       // photo, the page's largest paint, wins the connection (final review, 2026-12-11)
       { rel: 'preload', as: 'image', href: '/assets/logo-hero-720-abc.webp', media: '(max-width: 599px)' },
@@ -86,32 +84,32 @@ describe('preloadTags (FE-PERF-02)', () => {
   })
 
   it('fails the build when a logo rendition is missing', () => {
-    expect(() => preloadTags([HERO, FONT, PHONE, LOGO_S])).toThrow('preload: no asset for logo-hero-1280.webp')
+    expect(() => preloadTags([HERO, FONT, LOGO_S])).toThrow('preload: no asset for logo-hero-1280.webp')
   })
 
   it('on any other page it adds nothing', () => {
-    const [script] = preloadTags([HERO, FONT, PHONE, ...LOGOS])
+    const [script] = preloadTags([HERO, FONT, ...LOGOS])
     for (const pathname of ['/book', '/consultation', '/sign-in', '/account/appointments', '/admin']) {
       expect(run(script, pathname), pathname).toEqual([])
     }
   })
 
   it('matches on names when there are no original file names', () => {
-    const [script] = preloadTags([{ fileName: 'a/h1.webp', names: ['hero-1.webp'] }, PHONE, FONT, ...LOGOS])
+    const [script] = preloadTags([{ fileName: 'a/h1.webp', names: ['hero-1.webp'] }, FONT, ...LOGOS])
     expect(run(script, '/')[0].href).toBe('/a/h1.webp')
   })
 
-  it('fails the build when a hero photo is missing', () => {
-    expect(() => preloadTags([HERO, FONT, ...LOGOS])).toThrow('preload: no asset for hero-2.webp')
+  it('fails the build when the hero photo is missing', () => {
+    expect(() => preloadTags([FONT, ...LOGOS])).toThrow('preload: no asset for hero-1.webp')
   })
 
   it('does not take a file whose name only ends the same way', () => {
-    expect(() => preloadTags([{ fileName: 'x.webp', originalFileNames: ['src/assets/not-hero-1.webp'] }, PHONE, FONT, ...LOGOS])).toThrow(
+    expect(() => preloadTags([{ fileName: 'x.webp', originalFileNames: ['src/assets/not-hero-1.webp'] }, FONT, ...LOGOS])).toThrow(
       'preload: no asset for hero-1.webp',
     )
   })
 
-  it('lists the hero photos first, then the font', () => {
-    expect(PRELOADS.map((p) => p.file)).toEqual(['hero-1.webp', 'hero-2.webp', 'archivo-latin-wdth-normal.woff2'])
+  it('lists the hero photo first, then the font (one photo on every screen, 2026-12-23)', () => {
+    expect(PRELOADS.map((p) => p.file)).toEqual(['hero-1.webp', 'archivo-latin-wdth-normal.woff2'])
   })
 })

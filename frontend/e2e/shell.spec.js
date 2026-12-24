@@ -93,3 +93,30 @@ for (const who of ['signed out', 'signed in', 'owner']) {
     }
   })
 }
+
+// The sign-in and sign-up pages (2026-12-23, 01 §3.64): Clerk's box is 400 px wide, so the page's heading, its line and
+// the box stand in one 400 px column, centred on the page; on a phone the column is the page's own width. The fake
+// session has no Clerk box, so the test puts a 400 px block where the real form slot goes.
+for (const [path, heading] of [['/sign-in', 'Sign in'], ['/sign-up', 'Create your account']]) {
+  test(`FE-AUTH-09: ${path} stands in one column, centred, with Clerk's box`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+    const r = await page.evaluate(() => {
+      const section = document.querySelector('main section')
+      const slot = document.createElement('div')
+      slot.className = 'auth-form-slot'
+      slot.innerHTML = '<div style="width:400px;max-width:100%;height:300px"></div>'
+      section.append(slot)
+      const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, width: b.width } }
+      return { vw: document.documentElement.clientWidth, title: box(section.querySelector('h1')), text: box(section.querySelector('.app-text')), slot: box(slot), card: box(slot.firstElementChild) }
+    })
+    const centre = (b) => (b.left + b.right) / 2
+    for (const part of [r.title, r.text, r.slot]) {
+      expect(part.width).toBeLessThanOrEqual(400.5)
+      expect(Math.abs(part.left - r.title.left)).toBeLessThanOrEqual(1)
+      expect(Math.abs(centre(part) - r.vw / 2)).toBeLessThanOrEqual(1)
+    }
+    expect(Math.abs(r.card.left - r.slot.left)).toBeLessThanOrEqual(1)
+    expect(r.card.right).toBeLessThanOrEqual(r.vw)
+  })
+}

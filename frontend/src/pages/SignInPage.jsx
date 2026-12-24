@@ -8,7 +8,7 @@ import { safeRedirect } from '../lib/safeRedirect.js'
 export default function SignInPage() {
   const [params] = useSearchParams()
   return (
-    <section className="app-page" data-field="bone">
+    <section className="app-page auth-page" data-field="bone">
       <Seo noindex />
       <PageTitle>Sign in</PageTitle>
       <p className="app-text">Sign in to book and manage your appointments.</p>

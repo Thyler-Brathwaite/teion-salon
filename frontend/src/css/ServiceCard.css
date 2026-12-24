@@ -8,12 +8,13 @@
   text-align: center;
 }
 
-/* Touch: a 120 px band at the top of the card. */
+/* Touch: a 200 px band at the top of the card (120 px until Teion's photos: close-ups need the height, and the
+   card's empty space below the price takes it). A photo may aim itself with --photo-pos (images.js focal). */
 .service-card-photo {
-  height: 120px;
+  height: 200px;
   flex: none;
   background-size: cover;
-  background-position: center 30%;
+  background-position: var(--photo-pos, center 30%);
 }
 
 .service-card-body {

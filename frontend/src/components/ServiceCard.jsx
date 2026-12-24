@@ -8,7 +8,7 @@ export default function ServiceCard({ group, priceLine, index }) {
   return (
     <article className="service-card" data-field="gold" style={{ '--i': index }}>
       {group.photo && (
-        <div className="service-card-photo" style={{ backgroundImage: `url(${group.photo.src})` }} role="presentation" />
+        <div className="service-card-photo" style={{ backgroundImage: `url(${group.photo.src})`, '--photo-pos': group.photo.focal }} role="presentation" />
       )}
       <div className="service-card-body">
         <h3 className="cond service-card-title">{group.name}</h3>

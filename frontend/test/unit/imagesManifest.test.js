@@ -35,9 +35,21 @@ describe('image manifest', () => {
     }
   })
 
-  it('uses the exact about and owner alt texts', () => {
-    expect(IMAGES.about.alt).toBe('Inside the salon: black mirror stations with bulb lights and grey styling chairs')
-    expect(IMAGES.owner.alt).toBe('Teion Sealey, owner and hair stylist')
+  it('uses the exact about and owner alt texts (Teion\'s photos, 2026-12-23)', () => {
+    expect(IMAGES.about.alt).toBe('Teion and a client with long natural curls, standing back to back')
+    expect(IMAGES.owner.alt).toBe('Teion Sealey, owner and hair stylist, holding his scissors')
+  })
+
+  it('keeps the salon room as Meet Teion\'s background, apart from the about photo', () => {
+    expect(IMAGES.ownerBackground.src).toMatch(/salon-room/)
+    expect(IMAGES.ownerBackground.alt).toBe('')
+    expect(IMAGES.ownerBackground.src).not.toBe(IMAGES.about.src)
+  })
+
+  it('uses Teion\'s own photos everywhere but the hero, its logo and Meet Teion\'s background', () => {
+    const slots = [IMAGES.about, IMAGES.owner, IMAGES.hoursBackground, ...Object.values(IMAGES.serviceGroups), ...IMAGES.gallery]
+    for (const s of slots) expect(s.src).toMatch(/\/teion\//)
+    expect(IMAGES.gallery[0].id).toBe('silver-curls-bob')
   })
 
   it('has the page backgrounds', () => {
@@ -47,14 +59,14 @@ describe('image manifest', () => {
     expect(IMAGES.hoursBackground.src).toBeTruthy()
   })
 
-  it('keeps today\'s phone hero photo for narrow screens (Ruling H)', () => {
-    expect(IMAGES.heroPhone.src).toMatch(/hero-2/)
-    expect(IMAGES.heroPhone.src).not.toBe(IMAGES.hero.src)
+  it('shows the scissors hero photo on every screen, with no phone-only photo (16 Dec pick)', () => {
+    expect(IMAGES.hero.src).toMatch(/hero-1/)
+    expect(IMAGES.heroPhone).toBeUndefined()
   })
 
   it('gives the about and owner photos their real pixel size (FE-SEO-07)', () => {
-    expect([IMAGES.about.width, IMAGES.about.height]).toEqual([1254, 1254])
-    expect([IMAGES.owner.width, IMAGES.owner.height]).toEqual([940, 1672])
+    expect([IMAGES.about.width, IMAGES.about.height]).toEqual([1066, 1600])
+    expect([IMAGES.owner.width, IMAGES.owner.height]).toEqual([682, 1024])
   })
 })
 
@@ -62,8 +74,8 @@ describe('image manifest', () => {
 import { PRELOADS } from '../../src/perf/preloadPlugin.js'
 
 describe('the hero photos are the ones index.html preloads', () => {
-  it('hero is hero-1 and heroPhone is hero-2', () => {
+  it('the hero is hero-1, the one photo index.html preloads', () => {
     expect(IMAGES.hero.src.endsWith(PRELOADS[0].file)).toBe(true)
-    expect(IMAGES.heroPhone.src.endsWith(PRELOADS[1].file)).toBe(true)
+    expect(PRELOADS.filter((p) => p.attrs.as === 'image')).toHaveLength(1)
   })
 })

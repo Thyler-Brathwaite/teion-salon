@@ -97,7 +97,7 @@ describe('landing: hero, about and Meet Teion', () => {
     expect(within(about).getByText(paragraph(ABOUT_2))).toBeInTheDocument()
     const closing = about.querySelector('.about-end')
     expect(closing).toHaveAttribute('aria-hidden', 'true')
-    expect(within(about).getByRole('img', { name: 'Inside the salon: black mirror stations with bulb lights and grey styling chairs' })).toBeInTheDocument()
+    expect(within(about).getByRole('img', { name: 'Teion and a client with long natural curls, standing back to back' })).toBeInTheDocument()
 
     const owner = screen.getByRole('heading', { level: 2, name: 'Meet Teion' }).closest('section')
     expect(owner).toHaveAttribute('id', 'owner')
@@ -106,7 +106,7 @@ describe('landing: hero, about and Meet Teion', () => {
     expect(within(owner).getByText(OWNER_STORY)).toBeInTheDocument()
     expect(owner.querySelector('br')).toBeNull()
     expect(within(owner).getByText('TEION SEALEY | BEAUTY CONSULTANT | HAIR STYLIST')).toBeInTheDocument()
-    expect(within(owner).getByRole('img', { name: 'Teion Sealey, owner and hair stylist' })).toBeInTheDocument()
+    expect(within(owner).getByRole('img', { name: 'Teion Sealey, owner and hair stylist, holding his scissors' })).toBeInTheDocument()
     expect(within(owner).getByRole('link', { name: 'Book with Teion' })).toHaveAttribute('href', '/book')
   })
 })

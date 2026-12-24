@@ -46,6 +46,15 @@ describe('Services (F2 Task 5, pricing part 1)', () => {
     expect(within(section).getByText('Prices can go up on the day, depending on your hair. You pay at the salon.')).toBeInTheDocument()
   })
 
+  it('FE-HOME-15d: a card photo with a focal point is aimed there; one without keeps the default', async () => {
+    teion()
+    const section = await renderServices()
+    const cards = await within(section).findAllByRole('article')
+    const photo = (i) => cards[i].querySelector('.service-card-photo')
+    expect(photo(6).style.getPropertyValue('--photo-pos')).toBe('center 5%') // weddings: the bride's face, not her dress
+    expect(photo(0).style.getPropertyValue('--photo-pos')).toBe('') // extensions: CSS falls back to center 30%
+  })
+
   it('requests only kind=service', async () => {
     const seen = []
     server.use(http.get(`${API}/services`, ({ request }) => {

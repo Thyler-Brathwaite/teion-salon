@@ -35,15 +35,6 @@
     var(--bg);
 }
 
-/* Phones and tablets keep the portrait-friendly photo the site used before F2 (Ruling H; mockup's 1023 px). */
-@media (max-width: 1023px) {
-  .hero-photo {
-    background-image:
-      linear-gradient(var(--scrim-hero), var(--scrim-hero)),
-      var(--hero-image-phone, var(--hero-image));
-  }
-}
-
 .hero-inner {
   min-width: 0;
   max-width: 100%;

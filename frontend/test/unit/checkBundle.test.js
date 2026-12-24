@@ -34,20 +34,19 @@ import { findPreloads } from '../../scripts/check-bundle.mjs'
 
 describe('findPreloads (FE-PERF-02)', () => {
   // the hero photos are named by the head script, for the landing page only (final review, Important 2)
-  const desktop = '<script>if (location.pathname === "/") for (const [href, media] of [["/assets/hero-1-A.webp","(min-width: 1024px)"],'
-  const phone = '["/assets/hero-2-B.webp","(max-width: 1023px)"]]) {}</script>'
+  const hero = '<script>if (location.pathname === "/") for (const [href, media] of [["/assets/hero-1-A.webp","all",true]]) {}</script>'
   const logo = '<script>if (location.pathname === "/") { l.imageSrcset = "/assets/logo-hero-720-D.webp 720w, /assets/logo-hero-1280-E.webp 1280w" }</script>'
   const font = '<link rel="preload" as="font" type="font/woff2" href="/assets/archivo-latin-wdth-normal-C.woff2" crossorigin>'
   it('finds all three', () => {
-    expect(findPreloads(`<head>${desktop}${phone}${logo}${font}</head>`)).toEqual({ heroDesktop: true, heroPhone: true, heroLogo: true, font: true })
+    expect(findPreloads(`<head>${hero}${logo}${font}</head>`)).toEqual({ hero: true, heroLogo: true, font: true })
   })
   it('reports the missing one', () => {
-    expect(findPreloads(`<head>${desktop}${font}</head>`)).toEqual({ heroDesktop: true, heroPhone: false, heroLogo: false, font: true })
+    expect(findPreloads(`<head>${hero}${font}</head>`)).toEqual({ hero: true, heroLogo: false, font: true })
   })
   it('does not count a photo without its media query', () => {
-    expect(findPreloads('<script>["/assets/hero-2-B.webp"]</script>').heroPhone).toBe(false)
+    expect(findPreloads('<script>["/assets/hero-1-A.webp"]</script>').hero).toBe(false)
   })
   it('does not count a hero photo outside a script', () => {
-    expect(findPreloads('<link rel="preload" as="image" href="/assets/hero-2-B.webp" media="(max-width: 1023px)">').heroPhone).toBe(false)
+    expect(findPreloads('<link rel="preload" as="image" href="/assets/hero-1-A.webp" media="all">').hero).toBe(false)
   })
 })

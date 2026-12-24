@@ -622,12 +622,12 @@ test('FE-SEO-07: images have alt, width and height; below-the-fold images are la
   expect(bad).toEqual([])
 })
 
-test('FE-HOME-14b: below 1024 px the hero shows the phone photo, as today (Ruling H)', async ({ page }) => {
+test('FE-HOME-14b: the hero shows the scissors photo at every width (16 Dec pick)', async ({ page }) => {
   await openLanding(page)
   // the photo is the hero's own layer since Task 11 (Ruling P)
   const bg = await page.locator('#top .hero-photo').evaluate((el) => getComputedStyle(el).backgroundImage)
-  const phone = (page.viewportSize()?.width ?? 0) < 1024
-  expect(bg).toMatch(phone ? /hero-2/ : /hero-1/)
+  expect(bg).toMatch(/hero-1/)
+  expect(bg).not.toMatch(/hero-2/)
 })
 
 for (const fonts of ['web font', 'fallback font']) {

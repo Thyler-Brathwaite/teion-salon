@@ -1,7 +1,7 @@
-// F7.0 (F70-B, F70-G; 10 §12): names the hero photos and the Archivo file in the built index.html, so the
+// F7.0 (F70-B, F70-G; 10 §12): names the hero photo and the Archivo file in the built index.html, so the
 // browser starts them before the JS runs. The hero photo is a CSS background set by React, which the browser
-// would otherwise find only after the app has rendered. Each photo carries the same media query as the CSS
-// switch (Hero.css, Ruling H), so a device downloads only its own. Dev mode is unchanged.
+// would otherwise find only after the app has rendered. Every screen shows the same photo since 2026-12-23 (the
+// phone-only photo of Ruling H is gone), so its media is `all`. Dev mode is unchanged.
 //
 // The same index.html serves every page (and seoPlugin copies it for /consultation), but only the landing page
 // shows the hero. So the photos are named by a tiny script at the top of <head> that adds their preloads on `/`
@@ -11,8 +11,7 @@
 import { HERO_LOGO_SIZES } from '../content/heroLogo.js'
 
 export const PRELOADS = [
-  { file: 'hero-1.webp', attrs: { as: 'image' }, after: { media: '(min-width: 1024px)', fetchpriority: 'high' } },
-  { file: 'hero-2.webp', attrs: { as: 'image' }, after: { media: '(max-width: 1023px)', fetchpriority: 'high' } },
+  { file: 'hero-1.webp', attrs: { as: 'image' }, after: { media: 'all', fetchpriority: 'high' } },
   { file: 'archivo-latin-wdth-normal.woff2', attrs: { as: 'font', type: 'font/woff2' }, after: { crossorigin: true } },
 ]
 
