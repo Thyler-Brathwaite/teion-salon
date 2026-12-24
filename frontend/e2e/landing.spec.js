@@ -672,3 +672,40 @@ test('FE-SEO-01c: the raw HTML of /consultation, with or without a trailing slas
     expect(html, path).toMatch(/<link rel="canonical" href="[^"]+\/consultation"/)
   }
 })
+
+// Teion's photos came from screenshots, and three carried a thin white strip at an edge that showed as a white line
+// in its box (user, 2026-12-24). No photo on the landing page may have a near-white row or column along an edge.
+test('FE-IMG-01: no landing-page photo has a white strip along an edge', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop-chromium', 'the files are the same at every width')
+  await mockApi(page, { services: teionServicesFixture() })
+  await page.goto('/')
+  await page.locator('#services article').first().waitFor()
+  const urls = await page.evaluate(() => {
+    const fromCss = [...document.querySelectorAll('.service-card-photo')].map((el) => getComputedStyle(el).backgroundImage.match(/url\("?([^")]+)"?\)/)?.[1])
+    const fromImg = [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'))
+    return [...new Set([...fromCss, ...fromImg])].filter((u) => u && /\/teion-|\/assets\/[a-z-]+-[\w-]+\.webp$/.test(u) && !/logo/.test(u))
+  })
+  expect(urls.length).toBeGreaterThanOrEqual(18)
+  const strips = await page.evaluate(async (urls) => {
+    const out = []
+    for (const url of urls) {
+      const img = new Image()
+      img.src = url
+      await img.decode()
+      const c = document.createElement('canvas')
+      c.width = img.naturalWidth
+      c.height = img.naturalHeight
+      const g = c.getContext('2d')
+      g.drawImage(img, 0, 0)
+      const { data } = g.getImageData(0, 0, c.width, c.height)
+      const light = (x, y) => { const i = (y * c.width + x) * 4; return data[i] > 225 && data[i + 1] > 225 && data[i + 2] > 225 }
+      const row = (y) => { let n = 0; for (let x = 0; x < c.width; x++) n += light(x, y); return n / c.width > 0.9 }
+      const col = (x) => { let n = 0; for (let y = 0; y < c.height; y++) n += light(x, y); return n / c.height > 0.9 }
+      const edges = { top: row(0), bottom: row(c.height - 1), left: col(0), right: col(c.width - 1) }
+      const bad = Object.keys(edges).filter((k) => edges[k])
+      if (bad.length) out.push(`${url.split('/').pop()}: ${bad.join(', ')}`)
+    }
+    return out
+  }, urls)
+  expect(strips).toEqual([])
+})
