@@ -53,11 +53,11 @@ export const IMAGES = {
   gallery: [
     { id: 'silver-curls-bob', src: silverCurlsBob, alt: 'Short silver and black curls', width: 1600, height: 1066, focal: '50% 35%' },
     { id: 'teal-waves', src: tealWaves, alt: 'Teal waves over the shoulder', width: 1050, height: 1590, focal: '50% 30%' },
-    { id: 'blue-bob', src: blueBob, alt: 'A sleek blue bob', width: 1125, height: 1414, focal: '50% 35%' },
+    { id: 'blue-bob', src: blueBob, alt: 'A sleek blue bob', width: 1125, height: 1402, focal: '50% 35%' },
     { id: 'blonde-braided', src: blondeBraided, alt: 'Blonde waves with a braided half-up crown', width: 1018, height: 1600, focal: '50% 25%' },
     { id: 'silver-pixie', src: silverPixie, alt: 'A silver pixie cut', width: 1125, height: 1113, focal: '50% 40%' },
     { id: 'blonde-bob-bar', src: blondeBobBar, alt: 'A side-swept blonde bob', width: 854, height: 1280, focal: '50% 25%' },
-    { id: 'bridal-tiara', src: bridalTiara, alt: 'A bridal updo with a crystal tiara', width: 1093, height: 1416, focal: '50% 25%' },
+    { id: 'bridal-tiara', src: bridalTiara, alt: 'A bridal updo with a crystal tiara', width: 1093, height: 1394, focal: '50% 25%' },
     { id: 'bride-lehenga', src: brideLehenga, alt: 'A bride in a red and gold lehenga', width: 684, height: 1024, focal: '50% 30%' },
     { id: 'carnival-curls', src: carnivalCurls, alt: 'Long curls with a carnival costume', width: 1125, height: 1252, focal: '50% 40%' },
     { id: 'curls-laugh', src: curlsLaugh, alt: 'Long natural curls', width: 1038, height: 1600, focal: '50% 25%' },
